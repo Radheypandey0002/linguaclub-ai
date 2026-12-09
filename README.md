@@ -1,0 +1,2 @@
+# linguaclub-ai
+AI LANGUAGE LEARNING COMPANION
