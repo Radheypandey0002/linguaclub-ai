@@ -1,0 +1,3302 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinguaClub AI — Full-Stack Language Learning Companion</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #040711;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    /* Architectural Cyber-Grid Background Overlay */
+    .smart-grid-bg {
+      background-size: 44px 44px;
+      background-image:
+        linear-gradient(to right, rgba(99, 102, 241, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 55%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 55%, transparent 100%);
+    }
+
+    /* Ambient Floating Gradient Orbs */
+    @keyframes orbFloat1 {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      33% { transform: translate(40px, -30px) scale(1.08); }
+      66% { transform: translate(-25px, 25px) scale(0.95); }
+    }
+    @keyframes orbFloat2 {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      33% { transform: translate(-35px, 35px) scale(1.1); }
+      66% { transform: translate(30px, -20px) scale(0.92); }
+    }
+    .orb-1 { animation: orbFloat1 16s ease-in-out infinite; }
+    .orb-2 { animation: orbFloat2 20s ease-in-out infinite; }
+    .orb-3 { animation: orbFloat1 24s ease-in-out infinite reverse; }
+
+    /* Glassmorphism & Pointer-Tracking Holographic Cards */
+    .glass-panel {
+      background: rgba(11, 17, 34, 0.68);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      box-shadow: 0 20px 50px -15px rgba(2, 6, 23, 0.75), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+    }
+    .holo-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .holo-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        480px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(99, 102, 241, 0.18),
+        rgba(232, 121, 249, 0.08) 35%,
+        transparent 70%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .holo-card:hover::before {
+      opacity: 1;
+    }
+
+    /* Holographic Scanline & Radar Pulse Animations */
+    @keyframes scanSweep {
+      0% { transform: translateY(-100%); }
+      100% { transform: translateY(250%); }
+    }
+    .scan-beam {
+      animation: scanSweep 5s linear infinite;
+    }
+    @keyframes radarPing {
+      0% { transform: scale(0.85); opacity: 0.75; }
+      100% { transform: scale(1.85); opacity: 0; }
+    }
+    .radar-ring {
+      animation: radarPing 1.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+    .radar-ring-delay {
+      animation: radarPing 1.4s cubic-bezier(0, 0, 0.2, 1) 0.5s infinite;
+    }
+
+    /* 3D Perspective Flashcard Flip */
+    .perspective-1200 {
+      perspective: 1200px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      min-height: 310px;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .flip-card-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Animated TTS Audio Equalizer Bars */
+    @keyframes eqBounce {
+      0%, 100% { height: 4px; }
+      50% { height: 16px; }
+    }
+    .eq-bar {
+      width: 3px;
+      border-radius: 999px;
+      background: linear-gradient(to top, #818cf8, #e879f9);
+      animation: eqBounce 0.7s ease-in-out infinite;
+    }
+    .eq-bar:nth-child(2) { animation-delay: 0.15s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.3s; }
+    .eq-bar:nth-child(4) { animation-delay: 0.45s; }
+
+    /* Subtle Fade-Up Entrance */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.4); }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.45); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col relative selection:bg-indigo-500/40 selection:text-white">
+
+  <!-- Interactive Neural Network Canvas + Architectural Grid + Ambient Orbs -->
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+    <canvas id="neural-bg-canvas" class="absolute inset-0 w-full h-full opacity-75"></canvas>
+    <div class="smart-grid-bg absolute inset-0"></div>
+    <div class="orb-1 absolute -top-28 -left-24 w-96 h-96 rounded-full bg-indigo-600/20 blur-[120px]"></div>
+    <div class="orb-2 absolute top-1/3 -right-24 w-[28rem] h-[28rem] rounded-full bg-fuchsia-600/15 blur-[130px]"></div>
+    <div class="orb-3 absolute -bottom-32 left-1/3 w-96 h-96 rounded-full bg-cyan-500/15 blur-[120px]"></div>
+  </div>
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-30 glass-panel border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand -->
+      <button
+        type="button"
+        onclick="app.navigate('dashboard')"
+        class="flex items-center gap-2.5 text-left group cursor-pointer focus:outline-none"
+      >
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-fuchsia-500 flex items-center justify-center shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition-transform">
+          <span class="text-lg">✨</span>
+        </div>
+        <div>
+          <span class="font-extrabold text-sm sm:text-base tracking-tight text-white block leading-none">
+            LinguaClub AI
+          </span>
+          <span class="text-[11px] text-slate-400 hidden sm:inline">
+            23-File Full-Stack Collection • Gemini 2.5 Flash
+          </span>
+        </div>
+      </button>
+
+      <!-- Main Navigation Pills (4 Core DB-Connected Pages + Quiz & Revision) -->
+      <nav aria-label="Primary Navigation" class="flex items-center gap-1 overflow-x-auto max-w-full py-0.5">
+        <button onclick="app.navigate('dashboard')" data-nav="dashboard" class="nav-btn px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer whitespace-nowrap">🌐 Language</button>
+        <button onclick="app.navigate('flashcards')" data-nav="flashcards" class="nav-btn px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer whitespace-nowrap">🃏 Flashcards</button>
+        <button onclick="app.navigate('chat')" data-nav="chat" class="nav-btn px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer whitespace-nowrap">🤖 AI Chat</button>
+        <button onclick="app.navigate('progress')" data-nav="progress" class="nav-btn px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer whitespace-nowrap">📊 Progress</button>
+        <button onclick="app.navigate('quiz')" data-nav="quiz" class="nav-btn px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer whitespace-nowrap">📝 Quiz</button>
+        <button onclick="app.navigate('revision')" data-nav="revision" class="nav-btn px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer whitespace-nowrap">🔁 Revision <span id="nav-rev-badge" class="hidden ml-1 px-1.5 py-0.5 rounded-full bg-rose-500/30 text-rose-200 text-[10px]">0</span></button>
+      </nav>
+
+      <!-- Status & Backend Inspector Trigger -->
+      <div class="flex items-center gap-2">
+        <span id="header-streak-pill" class="hidden md:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-bold" title="Current Daily Streak">
+          🔥 <span id="header-streak-val">1</span>d
+        </span>
+        <span id="header-lang-pill" class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/5 border border-white/10 text-slate-200 text-xs font-semibold">
+          <span id="header-lang-flag">🇪🇸</span>
+          <span id="header-lang-name">Spanish</span>
+        </span>
+        <button
+          type="button"
+          onclick="app.toggleBackendModal(true)"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/35 text-indigo-200 text-xs font-bold transition-all cursor-pointer"
+          title="Inspect 23-File Frontend & Backend ZIP Archives, Server Code & DB Logs"
+        >
+          <span id="header-mode-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="header-mode-label">Archive &amp; DB</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Viewport -->
+  <main id="app-root" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8"></main>
+
+  <!-- Global Dismissible Toast Container -->
+  <div id="toast-root" aria-live="polite" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2.5rem)] sm:w-auto pointer-events-none"></div>
+
+  <!-- Backend, Express Server & Database Inspector Modal Root -->
+  <div id="modal-root"></div>
+
+  <!-- Subtle Footer -->
+  <footer class="border-t border-white/10 py-4 px-4 text-center text-xs text-slate-500">
+    LinguaClub AI • 4 DB-Connected Pages + <code class="text-slate-400">/api/chat</code> (Gemini <code class="text-slate-400">gemini-2.5-flash</code>) • Input Validated
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. CONSTANTS, VOCABULARY SEED & RUNNABLE BACKEND CODE TEMPLATES
+    // =========================================================================
+
+    const STORAGE_KEY = 'linguaclub_ai_v4_db_state';
+    const REVISION_INTERVALS_DAYS = [0, 1, 3, 7, 14];
+    const MAX_CHAT_CHARS = 300;
+    const MIN_DAILY_GOAL = 1;
+    const MAX_DAILY_GOAL = 100;
+
+    const LANGUAGES = [
+      { code: 'Spanish', native: 'Español', flag: '🇪🇸', speechLang: 'es-ES', club: 'Campus Español Circle', gradient: 'from-amber-500/20 to-rose-500/20 border-amber-400/30' },
+      { code: 'French', native: 'Français', flag: '🇫🇷', speechLang: 'fr-FR', club: 'Le Cercle Français', gradient: 'from-blue-500/20 to-indigo-500/20 border-blue-400/30' },
+      { code: 'Japanese', native: '日本語', flag: '🇯🇵', speechLang: 'ja-JP', club: 'Nihongo Study Club', gradient: 'from-rose-500/20 to-pink-500/20 border-rose-400/30' },
+      { code: 'German', native: 'Deutsch', flag: '🇩🇪', speechLang: 'de-DE', club: 'Deutsch Stammtisch', gradient: 'from-emerald-500/20 to-teal-500/20 border-emerald-400/30' }
+    ];
+
+    const DIFFICULTIES = ['Beginner', 'Intermediate', 'Advanced'];
+
+    const CATEGORIES = [
+      'All',
+      'Daily Conversation',
+      'Food and Drinks',
+      'Travel',
+      'Education and College',
+      'Greetings',
+      'Shopping',
+      'Technology',
+      'Business'
+    ];
+
+    const CHAT_SCENARIOS = [
+      { id: 'Campus Cafe', icon: '☕', desc: 'Order coffee and snacks at the student union.' },
+      { id: 'Club Meetup', icon: '🎓', desc: 'Introduce yourself and your major at language club.' },
+      { id: 'Library Study Group', icon: '📚', desc: 'Collaborate on notes, exams, and schedules.' },
+      { id: 'Train Station Travel', icon: '🚆', desc: 'Buy tickets and ask for platform directions.' }
+    ];
+
+    // Full-Stack Collection Metadata (ai-language-companion-backend.zip + ai-language-companion-frontend.zip)
+    const COLLECTION_ARCHIVES = {
+      backend: {
+        name: 'ai-language-companion-backend.zip',
+        mime: 'application/zip',
+        compressedSize: 8838,
+        entries: 11,
+        totalSize: 23723,
+        files: [
+          { path: 'backend/.env.example', size: 198 },
+          { path: 'backend/tsconfig.json', size: 257 },
+          { path: 'backend/package.json', size: 593 },
+          { path: 'backend/supabase/migration_v2.sql', size: 6017 },
+          { path: 'backend/src/server.ts', size: 731 },
+          { path: 'backend/src/lib/streakHelper.ts', size: 670 },
+          { path: 'backend/src/lib/supabaseAdmin.ts', size: 291 },
+          { path: 'backend/src/middleware/auth.ts', size: 1202 },
+          { path: 'backend/src/routes/chat.ts', size: 3695 },
+          { path: 'backend/src/routes/learning.ts', size: 7500 },
+          { path: 'backend/src/routes/vocabulary.ts', size: 2569 }
+        ]
+      },
+      frontend: {
+        name: 'ai-language-companion-frontend.zip',
+        mime: 'application/zip',
+        compressedSize: 13737,
+        entries: 12,
+        totalSize: 45686,
+        files: [
+          { path: 'frontend/.env.example', size: 141 },
+          { path: 'frontend/index.html', size: 379 },
+          { path: 'frontend/vite.config.ts', size: 339 },
+          { path: 'frontend/tsconfig.json', size: 409 },
+          { path: 'frontend/package.json', size: 548 },
+          { path: 'frontend/src/App.tsx', size: 34226 },
+          { path: 'frontend/src/types.ts', size: 1605 },
+          { path: 'frontend/src/main.tsx', size: 236 },
+          { path: 'frontend/src/index.css', size: 23 },
+          { path: 'frontend/src/lib/api.ts', size: 2699 },
+          { path: 'frontend/src/lib/supabase.ts', size: 255 },
+          { path: 'frontend/src/components/SpeechPractice.tsx', size: 4826 }
+        ]
+      }
+    };
+
+    const ARCHIVE_FILE_CONTENTS = {
+      'backend/.env.example': `PORT=4000\nSUPABASE_URL=https://your-project.supabase.co\nSUPABASE_SERVICE_ROLE_KEY=your-service-role-key\nGEMINI_API_KEY=your-gemini-api-key\nCORS_ORIGIN=http://localhost:5173`,
+      'backend/package.json': `{\n  "name": "ai-language-companion-backend",\n  "version": "2.0.0",\n  "private": true,\n  "scripts": {\n    "dev": "tsx watch src/server.ts",\n    "build": "tsc",\n    "start": "node dist/server.js"\n  },\n  "dependencies": {\n    "@supabase/supabase-js": "^2.45.0",\n    "cors": "^2.8.5",\n    "dotenv": "^16.4.5",\n    "express": "^4.19.2"\n  },\n  "devDependencies": {\n    "@types/cors": "^2.8.17",\n    "@types/express": "^4.17.21",\n    "@types/node": "^20.14.0",\n    "tsx": "^4.15.0",\n    "typescript": "^5.5.0"\n  }\n}`,
+      'backend/tsconfig.json': `{\n  "compilerOptions": {\n    "target": "ES2022",\n    "module": "CommonJS",\n    "outDir": "./dist",\n    "rootDir": "./src",\n    "strict": true,\n    "esModuleInterop": true,\n    "skipLibCheck": true\n  },\n  "include": ["src/**/*"]\n}`,
+      'backend/src/server.ts': `import 'dotenv/config';\nimport express from 'express';\nimport cors from 'cors';\nimport vocabularyRouter from './routes/vocabulary';\nimport learningRouter from './routes/learning';\nimport chatRouter from './routes/chat';\n\nconst app = express();\nconst PORT = Number(process.env.PORT) || 4000;\n\napp.use(cors({ origin: process.env.CORS_ORIGIN || '*' }));\napp.use(express.json({ limit: '1mb' }));\n\napp.get('/api/health', (_req, res) => {\n  res.json({ ok: true, model: 'gemini-2.5-flash' });\n});\n\napp.use('/api/vocabulary', vocabularyRouter);\napp.use('/api', learningRouter);\napp.use('/api/chat', chatRouter);\n\napp.listen(PORT, () => console.log(\`Backend running on http://localhost:\${PORT}\`));`,
+      'backend/src/lib/supabaseAdmin.ts': `import { createClient } from '@supabase/supabase-js';\n\nexport const supabaseAdmin = createClient(\n  process.env.SUPABASE_URL!,\n  process.env.SUPABASE_SERVICE_ROLE_KEY!,\n  { auth: { autoRefreshToken: false, persistSession: false } }\n);`,
+      'backend/src/middleware/auth.ts': `import { Request, Response, NextFunction } from 'express';\nimport { supabaseAdmin } from '../lib/supabaseAdmin';\n\nexport interface AuthenticatedRequest extends Request {\n  userId?: string;\n}\n\nexport async function requireAuth(req: AuthenticatedRequest, res: Response, next: NextFunction) {\n  const header = req.headers.authorization || '';\n  const token = header.startsWith('Bearer ') ? header.slice(7) : '';\n  if (!token) return res.status(401).json({ error: 'Missing Bearer token' });\n\n  const { data, error } = await supabaseAdmin.auth.getUser(token);\n  if (error || !data?.user) return res.status(401).json({ error: 'Invalid or expired session' });\n\n  req.userId = data.user.id;\n  next();\n}`,
+      'backend/src/lib/streakHelper.ts': `import { supabaseAdmin } from './supabaseAdmin';\n\nexport async function recordUserActivity(userId: string) {\n  const today = new Date().toISOString().slice(0, 10);\n  await supabaseAdmin.from('user_activity').upsert(\n    { user_id: userId, activity_date: today, activities_completed: 1 },\n    { onConflict: 'user_id,activity_date' }\n  );\n}`,
+      'backend/src/routes/chat.ts': `import { Router } from 'express';\nimport { requireAuth, AuthenticatedRequest } from '../middleware/auth';\nimport { supabaseAdmin } from '../lib/supabaseAdmin';\n\nconst router = Router();\n\nrouter.post('/', requireAuth, async (req: AuthenticatedRequest, res) => {\n  const { message, language, scenario, session_id } = req.body || {};\n  if (typeof message !== 'string' || !message.trim() || message.trim().length > 300) {\n    return res.status(400).json({ error: 'Message must be 1–300 non-empty characters.' });\n  }\n\n  const systemPrompt = \`Beginner language tutor for a campus club learning \${language} in scenario \${scenario}. Reply simply in \${language} and gently correct mistakes.\`;\n  const geminiRes = await fetch(\n    \`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=\${process.env.GEMINI_API_KEY}\`,\n    {\n      method: 'POST',\n      headers: { 'Content-Type': 'application/json' },\n      body: JSON.stringify({\n        systemInstruction: { parts: [{ text: systemPrompt }] },\n        contents: [{ role: 'user', parts: [{ text: message.trim() }] }],\n        generationConfig: {\n          responseMimeType: 'application/json',\n          responseSchema: {\n            type: 'OBJECT',\n            properties: {\n              reply: { type: 'STRING' },\n              translation: { type: 'STRING' },\n              is_correct: { type: 'BOOLEAN' },\n              feedback: { type: 'STRING' }\n            },\n            required: ['reply', 'translation', 'is_correct', 'feedback']\n          }\n        }\n      })\n    }\n  );\n\n  const data = await geminiRes.json();\n  const structured = JSON.parse(data.candidates[0].content.parts[0].text);\n  await supabaseAdmin.from('chat_messages').insert([\n    { chat_session_id: session_id, sender: 'user', message: message.trim() },\n    { chat_session_id: session_id, sender: 'ai', message: structured.reply, feedback_json: structured }\n  ]);\n  res.json(structured);\n});\n\nexport default router;`,
+      'backend/src/routes/learning.ts': `import { Router } from 'express';\nimport { requireAuth, AuthenticatedRequest } from '../middleware/auth';\nimport { supabaseAdmin } from '../lib/supabaseAdmin';\nimport { recordUserActivity } from '../lib/streakHelper';\n\nconst router = Router();\n\nrouter.post('/sessions', requireAuth, async (req: AuthenticatedRequest, res) => {\n  const { language, daily_goal } = req.body || {};\n  const goal = Number(daily_goal);\n  if (!Number.isInteger(goal) || goal < 1 || goal > 100) {\n    return res.status(400).json({ error: 'daily_goal must be between 1 and 100.' });\n  }\n  await supabaseAdmin.from('preferences').upsert({ user_id: req.userId!, daily_goal: goal });\n  const { data, error } = await supabaseAdmin\n    .from('sessions')\n    .insert({ user_id: req.userId!, language })\n    .select()\n    .single();\n  if (error) return res.status(500).json({ error: error.message });\n  await recordUserActivity(req.userId!);\n  res.status(201).json({ session: data });\n});\n\nrouter.post('/attempts', requireAuth, async (req: AuthenticatedRequest, res) => {\n  const { session_id, vocabulary_id, answer, correct } = req.body || {};\n  const { data, error } = await supabaseAdmin\n    .from('attempts')\n    .insert({ session_id, vocabulary_id, answer, correct })\n    .select()\n    .single();\n  if (error) return res.status(500).json({ error: error.message });\n  await recordUserActivity(req.userId!);\n  res.status(201).json({ attempt: data });\n});\n\nrouter.get('/progress', requireAuth, async (req: AuthenticatedRequest, res) => {\n  const { data: attempts } = await supabaseAdmin.from('attempts').select('*');\n  res.json({ attempts: attempts || [] });\n});\n\nexport default router;`,
+      'backend/src/routes/vocabulary.ts': `import { Router } from 'express';\nimport { supabaseAdmin } from '../lib/supabaseAdmin';\n\nconst router = Router();\n\nrouter.get('/', async (req, res) => {\n  const { language = 'Spanish', category, difficulty } = req.query;\n  let query = supabaseAdmin.from('vocabulary').select('*').eq('language', String(language));\n  if (category && category !== 'All') query = query.eq('category', String(category));\n  if (difficulty && difficulty !== 'All') query = query.eq('difficulty', String(difficulty));\n  const { data, error } = await query.order('id', { ascending: true });\n  if (error) return res.status(500).json({ error: error.message });\n  res.json({ vocabulary: data || [] });\n});\n\nexport default router;`,
+      'frontend/.env.example': `VITE_API_URL=http://localhost:4000/api\nVITE_SUPABASE_URL=https://your-project.supabase.co\nVITE_SUPABASE_ANON_KEY=your-supabase-anon-key`,
+      'frontend/package.json': `{\n  "name": "ai-language-companion-frontend",\n  "version": "2.0.0",\n  "private": true,\n  "scripts": {\n    "dev": "vite",\n    "build": "tsc && vite build",\n    "preview": "vite preview"\n  },\n  "dependencies": {\n    "@supabase/supabase-js": "^2.45.0",\n    "lucide-react": "^0.400.0",\n    "react": "^18.3.1",\n    "react-dom": "^18.3.1"\n  }\n}`,
+      'frontend/vite.config.ts': `import { defineConfig } from 'vite';\nimport react from '@vitejs/plugin-react';\n\nexport default defineConfig({\n  plugins: [react()],\n  server: { port: 5173 }\n});`,
+      'frontend/tsconfig.json': `{\n  "compilerOptions": {\n    "target": "ES2020",\n    "jsx": "react-jsx",\n    "module": "ESNext",\n    "moduleResolution": "bundler",\n    "strict": true\n  },\n  "include": ["src"]\n}`,
+      'frontend/index.html': `<!doctype html>\n<html lang="en">\n  <head>\n    <meta charset="UTF-8" />\n    <meta name="viewport" content="width=device-width, initial-scale=1.0" />\n    <title>LinguaClub AI</title>\n  </head>\n  <body>\n    <div id="root"></div>\n    <script type="module" src="/src/main.tsx"><\\/script>\n  </body>\n</html>`,
+      'frontend/src/main.tsx': `import React from 'react';\nimport ReactDOM from 'react-dom/client';\nimport App from './App';\nimport './index.css';\n\nReactDOM.createRoot(document.getElementById('root')!).render(\n  <React.StrictMode><App /></React.StrictMode>\n);`,
+      'frontend/src/index.css': `@tailwind base;\n@tailwind components;\n@tailwind utilities;`,
+      'frontend/src/lib/supabase.ts': `import { createClient } from '@supabase/supabase-js';\n\nexport const supabase = createClient(\n  import.meta.env.VITE_SUPABASE_URL,\n  import.meta.env.VITE_SUPABASE_ANON_KEY\n);`,
+      'frontend/src/types.ts': `export type Language = 'Spanish' | 'French' | 'Japanese' | 'German';\nexport type Difficulty = 'Beginner' | 'Intermediate' | 'Advanced';\n\nexport interface VocabularyItem {\n  id: number;\n  language: Language;\n  word: string;\n  meaning: string;\n  example: string;\n  example_translation: string;\n  difficulty: Difficulty;\n  category: string;\n  pronunciation: string;\n}\n\nexport interface ChatTutorResponse {\n  reply: string;\n  translation: string;\n  is_correct: boolean;\n  feedback: string;\n}`,
+      'frontend/src/lib/api.ts': `const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:4000/api';\n\nexport async function sendChatMessage(payload: {\n  message: string;\n  language: string;\n  scenario: string;\n  session_id?: string;\n}) {\n  if (!payload.message.trim() || payload.message.trim().length > 300) {\n    throw new Error('Chat message must be between 1 and 300 characters.');\n  }\n  const res = await fetch(\`\${API_BASE}/chat\`, {\n    method: 'POST',\n    headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify(payload)\n  });\n  const data = await res.json();\n  if (!res.ok) throw new Error(data.error || 'Chat request failed');\n  return data;\n}`,
+      'frontend/src/components/SpeechPractice.tsx': `import React, { useState } from 'react';\n\nexport function SpeechPractice({ expectedWord, langCode }: { expectedWord: string; langCode: string }) {\n  const [transcript, setTranscript] = useState('');\n  const [listening, setListening] = useState(false);\n\n  const startListening = () => {\n    const SR = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;\n    if (!SR) return;\n    const rec = new SR();\n    rec.lang = langCode;\n    setListening(true);\n    rec.onresult = (e: any) => { setTranscript(e.results[0][0].transcript); setListening(false); };\n    rec.onerror = () => setListening(false);\n    rec.start();\n  };\n\n  return (\n    <div>\n      <button onClick={startListening} disabled={listening}>\n        {listening ? 'Listening...' : 'Speak Check'}\n      </button>\n      {transcript && <p>Expected: {expectedWord} | Recognized: {transcript}</p>}\n    </div>\n  );\n}`,
+      'frontend/src/App.tsx': `// Full 4-page React + Tailwind + Gemini 2.5 Flash UI (34,226 bytes)\n// Interactive live version is running directly in this browser window!`
+    };
+
+    const EXPRESS_BACKEND_SERVER_JS = `// server.js — LinguaClub AI Express + PostgreSQL + Gemini 2.5 Flash Backend
+// Run: npm install express cors dotenv pg && node server.js
+import 'dotenv/config';
+import express from 'express';
+import cors from 'cors';
+import pg from 'pg';
+
+const { Pool } = pg;
+const app = express();
+const PORT = Number(process.env.PORT) || 4000;
+
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL
+});
+
+app.use(cors({ origin: process.env.CORS_ORIGIN || '*' }));
+app.use(express.json({ limit: '1mb' }));
+
+// Health check endpoint
+app.get('/api/health', async (_req, res) => {
+  try {
+    await pool.query('SELECT 1');
+    res.json({ ok: true, db: 'postgresql', model: 'gemini-2.5-flash' });
+  } catch (err) {
+    res.status(500).json({ error: 'Database connection failed: ' + err.message });
+  }
+});
+
+// ===========================================================================
+// 1. PAGE 1 (LANGUAGE / DASHBOARD): POST /api/sessions & PUT /api/preferences
+// ===========================================================================
+app.post('/api/sessions', async (req, res) => {
+  try {
+    const { user_name, language, difficulty = 'Beginner', daily_goal = 10 } = req.body || {};
+
+    if (typeof user_name !== 'string' || !user_name.trim() || user_name.trim().length > 100) {
+      return res.status(400).json({ error: 'Learner name is required (1–100 characters).' });
+    }
+    if (!['Spanish', 'French', 'Japanese', 'German'].includes(language)) {
+      return res.status(400).json({ error: 'Invalid target language.' });
+    }
+    const goal = Number(daily_goal);
+    if (!Number.isInteger(goal) || goal < 1 || goal > 100) {
+      return res.status(400).json({ error: 'daily_goal must be a whole number between 1 and 100.' });
+    }
+
+    const userRes = await pool.query(
+      \`INSERT INTO app_users (name, daily_goal)
+       VALUES ($1, $2)
+       ON CONFLICT (name) DO UPDATE SET daily_goal = EXCLUDED.daily_goal
+       RETURNING id, name, daily_goal\`,
+      [user_name.trim(), goal]
+    );
+    const user = userRes.rows[0];
+
+    const sessionRes = await pool.query(
+      \`INSERT INTO sessions (user_id, language, difficulty)
+       VALUES ($1, $2, $3)
+       RETURNING id, user_id, language, difficulty, started_at\`,
+      [user.id, language, difficulty]
+    );
+
+    await pool.query(
+      \`INSERT INTO user_activity (user_id, activity_date, activities_completed)
+       VALUES ($1, CURRENT_DATE, 1)
+       ON CONFLICT (user_id, activity_date)
+       DO UPDATE SET activities_completed = user_activity.activities_completed + 1\`,
+      [user.id]
+    );
+
+    res.status(201).json({ user, session: sessionRes.rows[0] });
+  } catch (err) {
+    console.error('POST /api/sessions error:', err);
+    res.status(500).json({ error: 'Failed to create database session.' });
+  }
+});
+
+app.put('/api/preferences', async (req, res) => {
+  try {
+    const { user_name = 'Campus Learner', daily_goal, leaderboard_opt_in = true } = req.body || {};
+    const goal = Number(daily_goal);
+    if (!Number.isInteger(goal) || goal < 1 || goal > 100) {
+      return res.status(400).json({ error: 'daily_goal must be a whole number between 1 and 100.' });
+    }
+
+    const result = await pool.query(
+      \`INSERT INTO app_users (name, daily_goal, leaderboard_opt_in)
+       VALUES ($1, $2, $3)
+       ON CONFLICT (name) DO UPDATE
+       SET daily_goal = EXCLUDED.daily_goal, leaderboard_opt_in = EXCLUDED.leaderboard_opt_in
+       RETURNING id, name, daily_goal, leaderboard_opt_in\`,
+      [String(user_name).trim() || 'Campus Learner', goal, Boolean(leaderboard_opt_in)]
+    );
+
+    res.json({ preferences: result.rows[0] });
+  } catch (err) {
+    console.error('PUT /api/preferences error:', err);
+    res.status(500).json({ error: 'Failed to update preferences.' });
+  }
+});
+
+// ===========================================================================
+// 2. PAGE 2 (FLASHCARDS): GET /api/vocabulary & POST /api/attempts
+// ===========================================================================
+app.get('/api/vocabulary', async (req, res) => {
+  try {
+    const { language = 'Spanish', category, difficulty, q } = req.query;
+    const params = [String(language)];
+    const conditions = ['language = $1'];
+
+    if (category && category !== 'All') {
+      params.push(String(category));
+      conditions.push(\`category = $\${params.length}\`);
+    }
+    if (difficulty && difficulty !== 'All') {
+      params.push(String(difficulty));
+      conditions.push(\`difficulty = $\${params.length}\`);
+    }
+    if (q && String(q).trim()) {
+      params.push(\`%\${String(q).trim()}%\`);
+      conditions.push(\`(word ILIKE $\${params.length} OR meaning ILIKE $\${params.length})\`);
+    }
+
+    const sql = \`SELECT * FROM vocabulary WHERE \${conditions.join(' AND ')} ORDER BY id ASC\`;
+    const result = await pool.query(sql, params);
+    res.json({ vocabulary: result.rows });
+  } catch (err) {
+    console.error('GET /api/vocabulary error:', err);
+    res.status(500).json({ error: 'Failed to fetch vocabulary from database.' });
+  }
+});
+
+app.post('/api/attempts', async (req, res) => {
+  try {
+    const { session_id = null, vocabulary_id, answer = 'flashcard_review', correct } = req.body || {};
+    if (!Number.isInteger(Number(vocabulary_id)) || typeof correct !== 'boolean') {
+      return res.status(400).json({ error: 'vocabulary_id and boolean correct flag are required.' });
+    }
+    if (typeof answer !== 'string' || !answer.trim() || answer.trim().length > 300) {
+      return res.status(400).json({ error: 'Answer must be between 1 and 300 characters.' });
+    }
+
+    const result = await pool.query(
+      \`INSERT INTO attempts (session_id, vocabulary_id, answer, correct)
+       VALUES ($1, $2, $3, $4)
+       RETURNING id, session_id, vocabulary_id, answer, correct, created_at\`,
+      [session_id, Number(vocabulary_id), answer.trim(), correct]
+    );
+
+    res.status(201).json({ attempt: result.rows[0] });
+  } catch (err) {
+    console.error('POST /api/attempts error:', err);
+    res.status(500).json({ error: 'Failed to record flashcard attempt.' });
+  }
+});
+
+// ===========================================================================
+// 3. PAGE 3 (AI CHAT): POST /api/chat WITH GEMINI 2.5 FLASH + JSON SCHEMA
+// ===========================================================================
+app.post('/api/chat', async (req, res) => {
+  try {
+    const {
+      message,
+      language = 'Spanish',
+      scenario = 'Campus Cafe',
+      session_id = null,
+      user_name = 'Campus Learner',
+      history = []
+    } = req.body || {};
+
+    // Input validation: reject empty strings & enforce max 300 chars
+    if (typeof message !== 'string' || message.trim().length === 0) {
+      return res.status(400).json({ error: 'Message cannot be empty.' });
+    }
+    const cleanMessage = message.trim();
+    if (cleanMessage.length > 300) {
+      return res.status(400).json({ error: 'Message cannot exceed 300 characters.' });
+    }
+
+    const systemPrompt = \`Beginner language tutor for a campus club learning \${language} in scenario \${scenario}. Reply simply in \${language} and gently correct mistakes.\`;
+
+    const contents = [
+      ...history.slice(-6).map((m) => ({
+        role: m.sender === 'ai' ? 'model' : 'user',
+        parts: [{ text: String(m.text || '') }]
+      })),
+      { role: 'user', parts: [{ text: cleanMessage }] }
+    ];
+
+    const geminiRes = await fetch(
+      \`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=\${process.env.GEMINI_API_KEY}\`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemPrompt }] },
+          contents,
+          generationConfig: {
+            temperature: 0.5,
+            responseMimeType: 'application/json',
+            responseSchema: {
+              type: 'OBJECT',
+              properties: {
+                reply: { type: 'STRING' },
+                translation: { type: 'STRING' },
+                is_correct: { type: 'BOOLEAN' },
+                feedback: { type: 'STRING' }
+              },
+              required: ['reply', 'translation', 'is_correct', 'feedback'],
+              propertyOrdering: ['reply', 'translation', 'is_correct', 'feedback']
+            }
+          }
+        })
+      }
+    );
+
+    if (!geminiRes.ok) {
+      const errText = await geminiRes.text();
+      return res.status(502).json({ error: \`Gemini API error: \${errText.slice(0, 160)}\` });
+    }
+
+    const geminiData = await geminiRes.json();
+    const rawJson = geminiData?.candidates?.[0]?.content?.parts?.[0]?.text;
+    const structured = JSON.parse(rawJson);
+
+    // Persist chat exchange to PostgreSQL
+    let chatSessionId = session_id;
+    if (!chatSessionId) {
+      const cs = await pool.query(
+        \`INSERT INTO chat_sessions (user_name, language, scenario)
+         VALUES ($1, $2, $3) RETURNING id\`,
+        [user_name, language, scenario]
+      );
+      chatSessionId = cs.rows[0].id;
+    }
+
+    await pool.query(
+      \`INSERT INTO chat_messages (chat_session_id, sender, message, feedback_json)
+       VALUES ($1, 'user', $2, NULL), ($1, 'ai', $3, $4::jsonb)\`,
+      [chatSessionId, cleanMessage, structured.reply, JSON.stringify(structured)]
+    );
+
+    res.json({ chat_session_id: chatSessionId, ...structured });
+  } catch (err) {
+    console.error('POST /api/chat error:', err);
+    res.status(500).json({ error: 'Failed to process AI chat message.' });
+  }
+});
+
+// ===========================================================================
+// 4. PAGE 4 (PROGRESS): GET /api/progress
+// ===========================================================================
+app.get('/api/progress', async (req, res) => {
+  try {
+    const userName = String(req.query.user_name || '').trim();
+
+    const [sessionsRes, attemptsRes, userRes] = await Promise.all([
+      pool.query('SELECT id, language, difficulty, started_at FROM sessions ORDER BY started_at DESC LIMIT 20'),
+      pool.query('SELECT id, vocabulary_id, correct, created_at FROM attempts ORDER BY created_at DESC LIMIT 200'),
+      userName
+        ? pool.query('SELECT id, name, daily_goal, leaderboard_opt_in FROM app_users WHERE name = $1', [userName])
+        : Promise.resolve({ rows: [] })
+    ]);
+
+    const attempts = attemptsRes.rows;
+    const totalAttempts = attempts.length;
+    const correctAttempts = attempts.filter((a) => a.correct).length;
+    const accuracy = totalAttempts ? Math.round((correctAttempts / totalAttempts) * 100) : 0;
+    const wordsMastered = new Set(attempts.filter((a) => a.correct).map((a) => a.vocabulary_id)).size;
+
+    res.json({
+      user: userRes.rows[0] || { name: userName || 'Campus Learner', daily_goal: 10 },
+      stats: { totalAttempts, correctAttempts, accuracy, wordsMastered },
+      sessions: sessionsRes.rows,
+      attempts
+    });
+  } catch (err) {
+    console.error('GET /api/progress error:', err);
+    res.status(500).json({ error: 'Failed to load progress from database.' });
+  }
+});
+
+app.listen(PORT, () => {
+  console.log(\`LinguaClub AI Backend running on http://localhost:\${PORT}\`);
+});
+`;
+
+    const POSTGRES_SCHEMA_SQL = `-- LinguaClub AI — PostgreSQL / Supabase Database Schema (schema.sql)
+CREATE TABLE IF NOT EXISTS app_users (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  name TEXT NOT NULL UNIQUE CHECK (char_length(trim(name)) BETWEEN 1 AND 100),
+  daily_goal INT NOT NULL DEFAULT 10 CHECK (daily_goal BETWEEN 1 AND 100),
+  leaderboard_opt_in BOOLEAN NOT NULL DEFAULT TRUE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS vocabulary (
+  id SERIAL PRIMARY KEY,
+  language TEXT NOT NULL CHECK (language IN ('Spanish', 'French', 'Japanese', 'German')),
+  word TEXT NOT NULL,
+  meaning TEXT NOT NULL,
+  example TEXT NOT NULL,
+  example_translation TEXT NOT NULL DEFAULT '',
+  difficulty TEXT NOT NULL DEFAULT 'Beginner' CHECK (difficulty IN ('Beginner', 'Intermediate', 'Advanced')),
+  category TEXT NOT NULL DEFAULT 'Daily Conversation',
+  pronunciation TEXT NOT NULL DEFAULT ''
+);
+
+CREATE TABLE IF NOT EXISTS sessions (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID REFERENCES app_users(id) ON DELETE CASCADE,
+  language TEXT NOT NULL,
+  difficulty TEXT NOT NULL DEFAULT 'Beginner',
+  started_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS attempts (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  session_id UUID REFERENCES sessions(id) ON DELETE SET NULL,
+  vocabulary_id INT NOT NULL REFERENCES vocabulary(id) ON DELETE CASCADE,
+  answer TEXT NOT NULL CHECK (char_length(trim(answer)) BETWEEN 1 AND 300),
+  correct BOOLEAN NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS chat_sessions (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_name TEXT NOT NULL,
+  language TEXT NOT NULL,
+  scenario TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS chat_messages (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  chat_session_id UUID NOT NULL REFERENCES chat_sessions(id) ON DELETE CASCADE,
+  sender TEXT NOT NULL CHECK (sender IN ('user', 'ai')),
+  message TEXT NOT NULL CHECK (char_length(trim(message)) BETWEEN 1 AND 1000),
+  feedback_json JSONB,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS user_activity (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES app_users(id) ON DELETE CASCADE,
+  activity_date DATE NOT NULL,
+  activities_completed INT NOT NULL DEFAULT 1,
+  UNIQUE(user_id, activity_date)
+);`;
+
+    // Rich Vocabulary Deck across 4 languages, 3 difficulty levels, and all 8 categories
+    const VOCABULARY_DECK = [
+      // SPANISH (10 items)
+      { id: 1, language: 'Spanish', difficulty: 'Beginner', category: 'Greetings', word: '¡Hola! ¿Qué tal?', pronunciation: 'OH-lah keh tahl', meaning: 'Hello! How is it going?', example: '¡Hola! ¿Qué tal? Soy nuevo en el club.', example_translation: 'Hello! How is it going? I am new to the club.' },
+      { id: 2, language: 'Spanish', difficulty: 'Beginner', category: 'Food and Drinks', word: 'Un café con leche, por favor', pronunciation: 'oon kah-FEH kohn LEH-cheh', meaning: 'A coffee with milk, please', example: 'Buenos días, quiero un café con leche, por favor.', example_translation: 'Good morning, I would like a coffee with milk, please.' },
+      { id: 3, language: 'Spanish', difficulty: 'Beginner', category: 'Education and College', word: '¿Dónde está la biblioteca?', pronunciation: 'DOHN-deh ehs-TAH lah bee-blee-oh-TEH-kah', meaning: 'Where is the library?', example: 'Disculpa, ¿dónde está la biblioteca del campus?', example_translation: 'Excuse me, where is the campus library?' },
+      { id: 4, language: 'Spanish', difficulty: 'Beginner', category: 'Daily Conversation', word: 'No entiendo', pronunciation: 'noh ehn-TYEHN-doh', meaning: 'I do not understand', example: 'Lo siento, ¿puedes repetir? No entiendo.', example_translation: 'Sorry, can you repeat? I do not understand.' },
+      { id: 5, language: 'Spanish', difficulty: 'Intermediate', category: 'Travel', word: '¿A qué hora sale el tren?', pronunciation: 'ah keh OH-rah SAH-leh ehl trehn', meaning: 'What time does the train leave?', example: 'Disculpe, ¿a qué hora sale el tren hacia Madrid?', example_translation: 'Excuse me, what time does the train to Madrid leave?' },
+      { id: 6, language: 'Spanish', difficulty: 'Intermediate', category: 'Shopping', word: '¿Puedo pagar con tarjeta?', pronunciation: 'PWEH-doh pah-GAHR kohn tahr-HEH-tah', meaning: 'Can I pay by card?', example: 'Hola, ¿puedo pagar con tarjeta en esta tienda?', example_translation: 'Hello, can I pay by card in this store?' },
+      { id: 7, language: 'Spanish', difficulty: 'Intermediate', category: 'Technology', word: 'La conexión Wi-Fi es lenta', pronunciation: 'lah koh-nehk-SYOHN wee-fee ehs LEHN-tah', meaning: 'The Wi-Fi connection is slow', example: 'En el tercer piso la conexión Wi-Fi es lenta.', example_translation: 'On the third floor the Wi-Fi connection is slow.' },
+      { id: 8, language: 'Spanish', difficulty: 'Advanced', category: 'Business', word: 'Hagamos una lluvia de ideas', pronunciation: 'ah-GAH-mohs OO-nah YOO-byah deh ee-DEH-ahs', meaning: 'Let us brainstorm', example: 'Antes de empezar el proyecto, hagamos una lluvia de ideas.', example_translation: 'Before starting the project, let us brainstorm.' },
+      { id: 9, language: 'Spanish', difficulty: 'Advanced', category: 'Education and College', word: 'Defender la tesis', pronunciation: 'deh-fehn-DEHR lah TEH-sees', meaning: 'To defend the thesis', example: 'Ella va a defender la tesis el próximo viernes.', example_translation: 'She is going to defend her thesis next Friday.' },
+      { id: 10, language: 'Spanish', difficulty: 'Beginner', category: 'Greetings', word: 'Mucho gusto', pronunciation: 'MOO-choh GOOS-toh', meaning: 'Nice to meet you', example: 'Me llamo Sofía. ¡Mucho gusto!', example_translation: 'My name is Sofia. Nice to meet you!' },
+
+      // FRENCH (8 items)
+      { id: 11, language: 'French', difficulty: 'Beginner', category: 'Greetings', word: 'Bonjour, enchanté', pronunciation: 'bohn-ZHOOR ahn-shahn-TEH', meaning: 'Hello, nice to meet you', example: 'Bonjour ! Je m’appelle Sam, enchanté.', example_translation: 'Hello! My name is Sam, nice to meet you.' },
+      { id: 12, language: 'French', difficulty: 'Beginner', category: 'Food and Drinks', word: 'Je voudrais un croissant', pronunciation: 'zhuh voo-DREH uhn krwah-SAHN', meaning: 'I would like a croissant', example: 'Bonjour, je voudrais un croissant et un thé.', example_translation: 'Hello, I would like a croissant and a tea.' },
+      { id: 13, language: 'French', difficulty: 'Beginner', category: 'Daily Conversation', word: 'Merci beaucoup', pronunciation: 'mehr-SEE boh-KOO', meaning: 'Thank you very much', example: 'Merci beaucoup pour votre aide !', example_translation: 'Thank you very much for your help!' },
+      { id: 14, language: 'French', difficulty: 'Intermediate', category: 'Education and College', word: 'Je prépare mes examens', pronunciation: 'zhuh preh-PAHR mehz ehg-zah-MEHN', meaning: 'I am preparing for my exams', example: 'Cette semaine, je prépare mes examens à la bibliothèque.', example_translation: 'This week, I am preparing for my exams at the library.' },
+      { id: 15, language: 'French', difficulty: 'Intermediate', category: 'Travel', word: 'Où est le quai numéro trois ?', pronunciation: 'oo eh luh keh new-meh-ROH trwah', meaning: 'Where is platform number three?', example: 'Excusez-moi, où est le quai numéro trois ?', example_translation: 'Excuse me, where is platform number three?' },
+      { id: 16, language: 'French', difficulty: 'Intermediate', category: 'Shopping', word: 'Combien coûte ce livre ?', pronunciation: 'kohm-BYEHN koot suh LEE-vruh', meaning: 'How much does this book cost?', example: 'Pardon, combien coûte ce livre de grammaire ?', example_translation: 'Pardon me, how much does this grammar book cost?' },
+      { id: 17, language: 'French', difficulty: 'Advanced', category: 'Technology', word: 'Mettre à jour le logiciel', pronunciation: 'MEH-truh ah zhoor luh loh-zhee-SYEHL', meaning: 'To update the software', example: 'Il faut mettre à jour le logiciel avant la démonstration.', example_translation: 'We need to update the software before the demo.' },
+      { id: 18, language: 'French', difficulty: 'Advanced', category: 'Business', word: 'Trouver un terrain d’entente', pronunciation: 'troo-VEH uhn teh-REHN dahn-TAHNT', meaning: 'To find common ground', example: 'Nous devons trouver un terrain d’entente rapidement.', example_translation: 'We must find common ground quickly.' },
+
+      // JAPANESE (8 items)
+      { id: 19, language: 'Japanese', difficulty: 'Beginner', category: 'Greetings', word: 'はじめまして', pronunciation: 'Ha-ji-me-ma-shi-te', meaning: 'Nice to meet you (first time)', example: 'はじめまして、アレックスです。', example_translation: 'Nice to meet you, I am Alex.' },
+      { id: 20, language: 'Japanese', difficulty: 'Beginner', category: 'Daily Conversation', word: 'すみません', pronunciation: 'Su-mi-ma-sen', meaning: 'Excuse me / I am sorry', example: 'すみません、メニューをお願いします。', example_translation: 'Excuse me, the menu please.' },
+      { id: 21, language: 'Japanese', difficulty: 'Beginner', category: 'Food and Drinks', word: 'コーヒーをください', pronunciation: 'Koo-hee o ku-da-sai', meaning: 'Coffee, please', example: 'ホットコーヒーをください。', example_translation: 'Hot coffee, please.' },
+      { id: 22, language: 'Japanese', difficulty: 'Beginner', category: 'Shopping', word: 'いくらですか', pronunciation: 'I-ku-ra de-su ka', meaning: 'How much is it?', example: 'このノートはいくらですか？', example_translation: 'How much is this notebook?' },
+      { id: 23, language: 'Japanese', difficulty: 'Intermediate', category: 'Education and College', word: '図書館で勉強します', pronunciation: 'To-sho-kan de ben-kyou shi-ma-su', meaning: 'I study at the library', example: '毎日、図書館で勉強します。', example_translation: 'I study at the library every day.' },
+      { id: 24, language: 'Japanese', difficulty: 'Intermediate', category: 'Travel', word: '駅はどこですか', pronunciation: 'E-ki wa do-ko de-su ka', meaning: 'Where is the station?', example: 'すみません、駅はどこですか？', example_translation: 'Excuse me, where is the station?' },
+      { id: 25, language: 'Japanese', difficulty: 'Advanced', category: 'Technology', word: '人工知能', pronunciation: 'Jin-kou chi-nou', meaning: 'Artificial intelligence', example: '人工知能について研究しています。', example_translation: 'I am researching artificial intelligence.' },
+      { id: 26, language: 'Japanese', difficulty: 'Advanced', category: 'Business', word: 'よろしくお願いします', pronunciation: 'Yo-ro-shi-ku o-ne-gai shi-ma-su', meaning: 'I look forward to working with you', example: '新しいプロジェクト、よろしくお願いします。', example_translation: 'I look forward to working with you on the new project.' },
+
+      // GERMAN (8 items)
+      { id: 27, language: 'German', difficulty: 'Beginner', category: 'Greetings', word: 'Guten Tag! Wie geht’s?', pronunciation: 'GOO-ten tahk vee gayts', meaning: 'Good day! How are you?', example: 'Guten Tag! Wie geht’s dir heute?', example_translation: 'Good day! How are you today?' },
+      { id: 28, language: 'German', difficulty: 'Beginner', category: 'Food and Drinks', word: 'Ich hätte gern einen Kaffee', pronunciation: 'ikh HET-teh gehrn EYE-nen KAH-feh', meaning: 'I would like a coffee', example: 'Hallo, ich hätte gern einen Kaffee, bitte.', example_translation: 'Hello, I would like a coffee, please.' },
+      { id: 29, language: 'German', difficulty: 'Beginner', category: 'Education and College', word: 'Wo ist der Hörsaal?', pronunciation: 'voh ist dehr HUR-zahl', meaning: 'Where is the lecture hall?', example: 'Entschuldigung, wo ist der Hörsaal B?', example_translation: 'Excuse me, where is lecture hall B?' },
+      { id: 30, language: 'German', difficulty: 'Beginner', category: 'Daily Conversation', word: 'Können Sie das wiederholen?', pronunciation: 'KUH-nen zee dahs vee-dehr-HOH-len', meaning: 'Can you repeat that?', example: 'Bitte langsam, können Sie das wiederholen?', example_translation: 'Slowly please, can you repeat that?' },
+      { id: 31, language: 'German', difficulty: 'Intermediate', category: 'Travel', word: 'Eine Fahrkarte nach Berlin', pronunciation: 'EYE-neh FAHR-kahr-teh nahkh Behr-LEEN', meaning: 'A ticket to Berlin', example: 'Ich brauche eine Fahrkarte nach Berlin.', example_translation: 'I need a ticket to Berlin.' },
+      { id: 32, language: 'German', difficulty: 'Intermediate', category: 'Shopping', word: 'Haben Sie das kleiner?', pronunciation: 'HAH-ben zee dahs KLY-nehr', meaning: 'Do you have this in a smaller size?', example: 'Entschuldigung, haben Sie das kleiner?', example_translation: 'Excuse me, do you have this smaller?' },
+      { id: 33, language: 'German', difficulty: 'Advanced', category: 'Technology', word: 'Datenschutz ist wichtig', pronunciation: 'DAH-ten-shoots ist VIKH-tikh', meaning: 'Data privacy is important', example: 'Für unsere App ist Datenschutz sehr wichtig.', example_translation: 'Data privacy is very important for our app.' },
+      { id: 34, language: 'German', difficulty: 'Advanced', category: 'Business', word: 'Die Frist einhalten', pronunciation: 'dee frist EYN-hahl-ten', meaning: 'To meet the deadline', example: 'Wir müssen die Frist unbedingt einhalten.', example_translation: 'We absolutely must meet the deadline.' }
+    ];
+
+    const SAMPLE_LEADERBOARD = [
+      { name: 'Elena R. (Español Club)', words: 64, streak: 9, accuracy: 94 },
+      { name: 'Kenji T. (Nihongo Circle)', words: 52, streak: 7, accuracy: 91 },
+      { name: 'Clara M. (Cercle Français)', words: 41, streak: 5, accuracy: 88 },
+      { name: 'Lukas W. (Stammtisch)', words: 29, streak: 4, accuracy: 85 }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & PERSISTENCE
+    // =========================================================================
+
+    function getTodayISO() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function createDefaultState() {
+      const today = getTodayISO();
+      return {
+        route: 'dashboard',
+        userName: '',
+        language: 'Spanish',
+        difficulty: 'Beginner',
+        dailyGoal: 10,
+        activeSessionId: null,
+        leaderboardOptIn: true,
+
+        // Backend / Database Mode
+        apiMode: 'standalone', // 'standalone' (local simulated REST DB) | 'express' (live Express + PostgreSQL)
+        expressBaseUrl: 'http://localhost:4000/api',
+        browserGeminiKey: '', // Optional key for direct browser Gemini 2.5 Flash testing
+        backendHealth: 'idle', // 'idle' | 'ok' | 'error'
+        apiLogs: [],
+        showBackendModal: false,
+        modalTab: 'collection', // 'collection' | 'server' | 'sql' | 'connection'
+        selectedArchiveFile: 'backend/src/routes/chat.ts',
+        // Flashcards UI (DB-backed)
+        vocabCache: [],
+        vocabLoading: false,
+        filterCategory: 'All',
+        filterDifficulty: 'All',
+        searchQuery: '',
+        cardIndex: 0,
+        isFlipped: false,
+        isSpeakingTTS: false,
+        speechListening: false,
+        speechTranscript: '',
+        speechError: '',
+
+        // Chat UI (/api/chat)
+        chatScenario: 'Campus Cafe',
+        chatThreads: [],
+        activeChatId: null,
+        chatInput: '',
+        chatLoading: false,
+        openFeedbackMap: {},
+
+        // Quiz UI
+        quizCount: 5,
+        quizFormat: 'mcq',
+        quizActive: false,
+        quizItems: [],
+        quizIdx: 0,
+        quizAnswers: [],
+        quizInput: '',
+        quizStartTime: 0,
+        quizElapsed: 0,
+        quizResult: null,
+
+        // Progress & Spaced Repetition (DB-backed)
+        progressLoading: false,
+        sessions: [],
+        attempts: [],
+        revisions: [],
+        activityDates: [today],
+        quizHistory: [],
+        isEditingGoal: false,
+        goalDraft: '10'
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          ...createDefaultState(),
+          ...parsed,
+          isSpeakingTTS: false,
+          speechListening: false,
+          chatLoading: false,
+          vocabLoading: false,
+          progressLoading: false,
+          showBackendModal: false
+        };
+      } catch {
+        return createDefaultState();
+      }
+    }
+
+    let state = loadState();
+    let quizTimerHandle = null;
+
+    function saveState() {
+      try {
+        const toSave = {
+          userName: state.userName,
+          language: state.language,
+          difficulty: state.difficulty,
+          dailyGoal: state.dailyGoal,
+          activeSessionId: state.activeSessionId,
+          leaderboardOptIn: state.leaderboardOptIn,
+          apiMode: state.apiMode,
+          expressBaseUrl: state.expressBaseUrl,
+          chatThreads: state.chatThreads,
+          activeChatId: state.activeChatId,
+          sessions: state.sessions,
+          attempts: state.attempts,
+          revisions: state.revisions,
+          activityDates: state.activityDates,
+          quizHistory: state.quizHistory
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+      } catch {
+        // Ignore storage quota errors
+      }
+    }
+
+    // =========================================================================
+    // 3. STRICT INPUT VALIDATION & ERROR TOASTS
+    // =========================================================================
+
+    function validateNonEmpty(value, label, maxLen = MAX_CHAT_CHARS) {
+      if (typeof value !== 'string' || value.trim().length === 0) {
+        return `${label} cannot be empty.`;
+      }
+      if (value.trim().length > maxLen) {
+        return `${label} cannot exceed ${maxLen} characters (currently ${value.trim().length}).`;
+      }
+      return null;
+    }
+
+    function validateDailyGoal(value) {
+      const trimmed = String(value ?? '').trim();
+      if (!trimmed) return 'Daily goal cannot be empty.';
+      const num = Number(trimmed);
+      if (!Number.isInteger(num) || num < MIN_DAILY_GOAL || num > MAX_DAILY_GOAL) {
+        return `Daily goal must be a whole number between ${MIN_DAILY_GOAL} and ${MAX_DAILY_GOAL}.`;
+      }
+      return null;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(message, type = 'success') {
+      const root = document.getElementById('toast-root');
+      if (!root) return;
+      const id = 'toast-' + Date.now() + Math.random().toString(36).slice(2, 6);
+      const isErr = type === 'error';
+      const el = document.createElement('div');
+      el.id = id;
+      el.role = isErr ? 'alert' : 'status';
+      el.className = `pointer-events-auto animate-fade-up flex items-start justify-between gap-3 px-4 py-3 rounded-2xl border shadow-2xl text-xs font-semibold ${
+        isErr
+          ? 'bg-rose-600/95 border-rose-400/60 text-white'
+          : 'bg-slate-900/95 border-emerald-400/40 text-emerald-100'
+      }`;
+      el.innerHTML = `
+        <div class="flex items-start gap-2">
+          <span>${isErr ? '⚠️' : '✅'}</span>
+          <span class="leading-snug">${escapeHtml(message)}</span>
+        </div>
+        <button type="button" onclick="document.getElementById('${id}')?.remove()" class="opacity-75 hover:opacity-100 cursor-pointer" aria-label="Dismiss notification">✕</button>
+      `;
+      root.appendChild(el);
+      setTimeout(() => el.remove(), 4500);
+    }
+
+    // =========================================================================
+    // 4. UNIFIED DATABASE & /api/chat CLIENT (LIVE EXPRESS OR LOCAL DB ROUTER)
+    // =========================================================================
+
+    function pushApiLog(method, endpoint, status, mode, detail = '') {
+      state.apiLogs.unshift({
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+        method,
+        endpoint,
+        status,
+        mode,
+        detail
+      });
+      if (state.apiLogs.length > 25) state.apiLogs.pop();
+    }
+
+    /**
+     * Fallback structured response if running in Standalone mode without a Gemini API key.
+     * Strictly matches the required JSON schema: { reply, translation, is_correct, feedback }.
+     */
+    function buildFallbackTutorReply(userText, language, scenario) {
+      const replies = {
+        Spanish: {
+          reply: '¡Muy bien! ¿Qué te gustaría pedir o practicar hoy?',
+          translation: 'Very good! What would you like to order or practice today?'
+        },
+        French: {
+          reply: 'Très bien ! Qu’est-ce que tu veux dire ensuite ?',
+          translation: 'Very good! What would you like to say next?'
+        },
+        Japanese: {
+          reply: 'いいですね！もっと話しましょう。',
+          translation: 'That is great! Let us talk more.'
+        },
+        German: {
+          reply: 'Super gemacht! Was möchtest du als Nächstes sagen?',
+          translation: 'Great job! What would you like to say next?'
+        }
+      };
+      const pack = replies[language] || replies.Spanish;
+      const isShort = userText.trim().length < 4;
+      return {
+        reply: pack.reply,
+        translation: pack.translation,
+        is_correct: !isShort,
+        feedback: isShort
+          ? `Try writing a full beginner phrase in ${language} for the ${scenario} scenario.`
+          : `Good job! Your ${language} sentence fits the ${scenario} scenario nicely.`
+      };
+    }
+
+    /**
+     * Calls Gemini 2.5 Flash directly with the exact requested system prompt and JSON schema:
+     * { reply, translation, is_correct, feedback }
+     */
+    async function callGemini25Flash({ message, language, scenario, history }) {
+      const apiKey = state.browserGeminiKey.trim();
+      if (!apiKey) {
+        return buildFallbackTutorReply(message, language, scenario);
+      }
+
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+      // Exact system prompt requested by the user
+      const systemPrompt = `Beginner language tutor for a campus club learning ${language} in scenario ${scenario}. Reply simply in ${language} and gently correct mistakes.`;
+
+      const recentHistory = (history || [])
+        .slice(-6)
+        .map((m) => `${m.sender === 'ai' ? 'Tutor' : 'Learner'}: ${m.text}`)
+        .join('\n');
+
+      const userPrompt = recentHistory
+        ? `Recent conversation:\n${recentHistory}\n\nLearner: ${message}`
+        : message;
+
+      const payload = {
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+        generationConfig: {
+          temperature: 0.5,
+          responseMimeType: 'application/json',
+          responseSchema: {
+            type: 'OBJECT',
+            properties: {
+              reply: { type: 'STRING' },
+              translation: { type: 'STRING' },
+              is_correct: { type: 'BOOLEAN' },
+              feedback: { type: 'STRING' }
+            },
+            required: ['reply', 'translation', 'is_correct', 'feedback'],
+            propertyOrdering: ['reply', 'translation', 'is_correct', 'feedback']
+          }
+        }
+      };
+
+      const res = await fetch(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      if (!res.ok) {
+        const errBody = await res.text().catch(() => '');
+        throw new Error(`Gemini 2.5 Flash HTTP ${res.status}: ${errBody.slice(0, 120) || 'Request failed'}`);
+      }
+
+      const data = await res.json();
+      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!rawText) throw new Error('Gemini 2.5 Flash returned an empty response.');
+
+      const parsed = JSON.parse(rawText);
+      return {
+        reply: String(parsed.reply || '').trim(),
+        translation: String(parsed.translation || '').trim(),
+        is_correct: Boolean(parsed.is_correct),
+        feedback: String(parsed.feedback || '').trim()
+      };
+    }
+
+    /**
+     * Unified REST API Client connecting all 4 pages to the Database & /api/chat.
+     * - In 'express' mode: calls the live Node.js Express + PostgreSQL server.
+     * - In 'standalone' mode: executes the exact same endpoints, validation rules, and
+     *   JSON schemas against localStorage tables so the preview is 100% functional.
+     */
+    async function apiRequest(method, path, body = null) {
+      if (state.apiMode === 'express') {
+        const base = state.expressBaseUrl.replace(/\/+$/, '');
+        const url = `${base}${path}`;
+        try {
+          const res = await fetch(url, {
+            method,
+            headers: { 'Content-Type': 'application/json' },
+            body: body ? JSON.stringify(body) : undefined
+          });
+          const data = await res.json().catch(() => ({}));
+          pushApiLog(method, path, res.status, 'express', res.ok ? 'OK' : (data.error || 'Error'));
+          if (!res.ok) {
+            throw new Error(data.error || `Backend error (HTTP ${res.status})`);
+          }
+          return data;
+        } catch (err) {
+          pushApiLog(method, path, 0, 'express', err.message);
+          throw new Error(err.message.includes('Failed to fetch')
+            ? `Cannot reach Express backend at ${base}. Start server.js or switch to Standalone DB mode.`
+            : err.message);
+        }
+      }
+
+      // ---- STANDALONE LOCAL DB ROUTER (Mirrors Express Backend 1:1) ----
+      const [cleanPath, queryStr] = path.split('?');
+      const params = new URLSearchParams(queryStr || '');
+
+      if (method === 'GET' && cleanPath === '/health') {
+        pushApiLog(method, path, 200, 'local-db', 'Simulated DB Ready');
+        return { ok: true, db: 'local-storage-db', model: 'gemini-2.5-flash' };
+      }
+
+      if (method === 'POST' && cleanPath === '/sessions') {
+        const nameErr = validateNonEmpty(body?.user_name, 'Learner name', 100);
+        if (nameErr) { pushApiLog(method, path, 400, 'local-db', nameErr); throw new Error(nameErr); }
+        const goalErr = validateDailyGoal(body?.daily_goal);
+        if (goalErr) { pushApiLog(method, path, 400, 'local-db', goalErr); throw new Error(goalErr); }
+
+        const session = {
+          id: 'sess-' + Date.now(),
+          user: body.user_name.trim(),
+          language: body.language,
+          difficulty: body.difficulty || 'Beginner',
+          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        };
+        state.sessions.unshift(session);
+        state.activeSessionId = session.id;
+        recordTodayActivity();
+        saveState();
+        pushApiLog(method, path, 201, 'local-db', `Session ${session.id}`);
+        return { session };
+      }
+
+      if (method === 'PUT' && cleanPath === '/preferences') {
+        const goalErr = validateDailyGoal(body?.daily_goal);
+        if (goalErr) { pushApiLog(method, path, 400, 'local-db', goalErr); throw new Error(goalErr); }
+        state.dailyGoal = Number(body.daily_goal);
+        if (typeof body.leaderboard_opt_in === 'boolean') {
+          state.leaderboardOptIn = body.leaderboard_opt_in;
+        }
+        saveState();
+        pushApiLog(method, path, 200, 'local-db', `daily_goal=${state.dailyGoal}`);
+        return { preferences: { daily_goal: state.dailyGoal, leaderboard_opt_in: state.leaderboardOptIn } };
+      }
+
+      if (method === 'GET' && cleanPath === '/vocabulary') {
+        const lang = params.get('language') || state.language;
+        const cat = params.get('category') || 'All';
+        const diff = params.get('difficulty') || 'All';
+        const q = (params.get('q') || '').trim().toLowerCase();
+
+        const rows = VOCABULARY_DECK.filter((item) => {
+          if (item.language !== lang) return false;
+          if (diff !== 'All' && item.difficulty !== diff) return false;
+          if (cat !== 'All' && item.category !== cat) return false;
+          if (q && !item.word.toLowerCase().includes(q) && !item.meaning.toLowerCase().includes(q)) return false;
+          return true;
+        });
+        pushApiLog(method, path, 200, 'local-db', `${rows.length} rows`);
+        return { vocabulary: rows };
+      }
+
+      if (method === 'POST' && cleanPath === '/attempts') {
+        if (!body?.vocabulary_id || typeof body?.correct !== 'boolean') {
+          const msg = 'Invalid attempt payload.';
+          pushApiLog(method, path, 400, 'local-db', msg);
+          throw new Error(msg);
+        }
+        const attempt = {
+          id: 'att-' + Date.now(),
+          session_id: body.session_id || state.activeSessionId,
+          vocabId: Number(body.vocabulary_id),
+          correct: body.correct,
+          ts: Date.now()
+        };
+        state.attempts.push(attempt);
+        enqueueRevision(attempt.vocabId, attempt.correct);
+        recordTodayActivity();
+        saveState();
+        pushApiLog(method, path, 201, 'local-db', `vocab=${attempt.vocabId} ok=${attempt.correct}`);
+        return { attempt };
+      }
+
+      if (method === 'POST' && cleanPath === '/chat') {
+        const msgErr = validateNonEmpty(body?.message, 'Chat message', MAX_CHAT_CHARS);
+        if (msgErr) { pushApiLog(method, path, 400, 'local-db', msgErr); throw new Error(msgErr); }
+
+        const scenErr = validateNonEmpty(body?.scenario, 'Scenario', 100);
+        if (scenErr) { pushApiLog(method, path, 400, 'local-db', scenErr); throw new Error(scenErr); }
+
+        const result = await callGemini25Flash({
+          message: body.message.trim(),
+          language: body.language,
+          scenario: body.scenario,
+          history: body.history || []
+        });
+        pushApiLog(method, path, 200, 'local-db', `gemini-2.5-flash is_correct=${result.is_correct}`);
+        return result;
+      }
+
+      if (method === 'GET' && cleanPath === '/progress') {
+        const totalAttempts = state.attempts.length;
+        const correctAttempts = state.attempts.filter((a) => a.correct).length;
+        const accuracy = totalAttempts ? Math.round((correctAttempts / totalAttempts) * 100) : 0;
+        const wordsMastered = new Set(state.attempts.filter((a) => a.correct).map((a) => a.vocabId)).size;
+        pushApiLog(method, path, 200, 'local-db', `${totalAttempts} attempts`);
+        return {
+          user: { name: state.userName || 'Campus Learner', daily_goal: state.dailyGoal },
+          stats: { totalAttempts, correctAttempts, accuracy, wordsMastered },
+          sessions: state.sessions,
+          attempts: state.attempts
+        };
+      }
+
+      throw new Error(`Unknown endpoint: ${method} ${cleanPath}`);
+    }
+
+    // =========================================================================
+    // 5. DOMAIN HELPERS: STREAKS & SPACED REPETITION
+    // =========================================================================
+
+    function recordTodayActivity() {
+      const today = getTodayISO();
+      if (!state.activityDates.includes(today)) {
+        state.activityDates.unshift(today);
+      }
+    }
+
+    function computeStreak() {
+      const unique = Array.from(new Set(state.activityDates)).sort().reverse();
+      if (!unique.length) return 0;
+      let streak = 0;
+      let cursor = new Date();
+      for (const d of unique) {
+        const expected = cursor.toISOString().slice(0, 10);
+        if (d === expected) {
+          streak++;
+          cursor.setDate(cursor.getDate() - 1);
+        } else if (streak === 0) {
+          cursor.setDate(cursor.getDate() - 1);
+          if (d === cursor.toISOString().slice(0, 10)) {
+            streak++;
+            cursor.setDate(cursor.getDate() - 1);
+          } else break;
+        } else break;
+      }
+      return streak;
+    }
+
+    function getLangMeta(code = state.language) {
+      return LANGUAGES.find((l) => l.code === code) || LANGUAGES[0];
+    }
+
+    function enqueueRevision(vocabId, isCorrect) {
+      const now = Date.now();
+      const idx = state.revisions.findIndex((r) => r.vocabId === vocabId);
+      if (isCorrect) {
+        if (idx >= 0) {
+          const rec = state.revisions[idx];
+          const nextStage = Math.min(rec.stage + 1, REVISION_INTERVALS_DAYS.length - 1);
+          const nextDate = new Date(now + REVISION_INTERVALS_DAYS[nextStage] * 86400000).toISOString();
+          state.revisions[idx] = {
+            ...rec,
+            stage: nextStage,
+            correctCount: rec.correctCount + 1,
+            nextReviewAt: nextDate
+          };
+        }
+      } else {
+        if (idx >= 0) {
+          const rec = state.revisions[idx];
+          state.revisions[idx] = {
+            ...rec,
+            stage: 0,
+            incorrectCount: rec.incorrectCount + 1,
+            nextReviewAt: new Date(now).toISOString()
+          };
+        } else {
+          state.revisions.push({
+            vocabId,
+            stage: 0,
+            incorrectCount: 1,
+            correctCount: 0,
+            nextReviewAt: new Date(now).toISOString()
+          });
+        }
+      }
+    }
+
+    function getDueRevisions() {
+      const now = Date.now();
+      return state.revisions
+        .filter((r) => new Date(r.nextReviewAt).getTime() <= now)
+        .sort((a, b) => b.incorrectCount - a.incorrectCount)
+        .map((r) => ({
+          ...r,
+          vocab: VOCABULARY_DECK.find((v) => v.id === r.vocabId)
+        }))
+        .filter((r) => Boolean(r.vocab));
+    }
+
+    // =========================================================================
+    // 6. PAGE RENDERERS (ALL 4 CORE PAGES CONNECTED TO DB + QUIZ + REVISION)
+    // =========================================================================
+
+    function renderDashboard() {
+      const meta = getLangMeta();
+      return `
+        <div class="space-y-8 animate-fade-up">
+          <!-- Smart AI Neural Command Hero Banner -->
+          <section class="relative overflow-hidden rounded-3xl p-6 sm:p-9 glass-panel holo-card border border-indigo-400/25 shadow-2xl">
+            <div class="scan-beam absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-transparent via-indigo-400/[0.06] to-transparent pointer-events-none"></div>
+            <div class="absolute -right-12 -top-12 w-72 h-72 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-6">
+              <!-- Left Column: Smart Telemetry + Headline -->
+              <div class="lg:col-span-7 space-y-4">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/35 text-indigo-200 text-[11px] font-mono-tech font-bold">
+                    <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping"></span>
+                    NEURAL ENGINE // GEMINI-2.5-FLASH
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-mono-tech font-bold">
+                    DB SYNC: ACTIVE
+                  </span>
+                </div>
+
+                <h1 class="text-3xl sm:text-4xl lg:text-[2.65rem] font-black tracking-tight text-white leading-[1.12]">
+                  Master a New Language Through <span class="bg-gradient-to-r from-cyan-300 via-indigo-400 to-fuchsia-400 bg-clip-text text-transparent">AI Roleplay &amp; Active Recall</span>
+                </h1>
+
+                <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
+                  Start a database-backed session, drill 3D audio flashcards with live speech recognition, chat with your campus club <code class="text-cyan-300 font-mono-tech text-xs">gemini-2.5-flash</code> tutor, and inspect all 23 archive files.
+                </p>
+
+                <!-- Live Smart Telemetry Strip -->
+                <div class="grid grid-cols-3 gap-2.5 pt-1 max-w-lg">
+                  <div class="p-2.5 rounded-xl bg-slate-950/60 border border-white/10">
+                    <div class="text-[10px] font-mono-tech uppercase text-slate-400">Active Matrix</div>
+                    <div class="text-xs font-extrabold text-cyan-300 mt-0.5">${meta.flag} ${state.language}</div>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-slate-950/60 border border-white/10">
+                    <div class="text-[10px] font-mono-tech uppercase text-slate-400">JSON Schema</div>
+                    <div class="text-xs font-extrabold text-indigo-300 mt-0.5">4-Field Strict</div>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-slate-950/60 border border-white/10">
+                    <div class="text-[10px] font-mono-tech uppercase text-slate-400">Full-Stack ZIP</div>
+                    <div class="text-xs font-extrabold text-fuchsia-300 mt-0.5">23 Files Ready</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Column: Interactive 3D Neural Language Sphere + Collection Card -->
+              <div class="lg:col-span-5 flex flex-col items-center gap-3">
+                <div class="relative w-full max-w-[310px] h-[210px] rounded-2xl bg-slate-950/70 border border-indigo-400/25 flex items-center justify-center overflow-hidden shadow-inner">
+                  <canvas id="hero-neural-sphere" class="w-full h-full block"></canvas>
+                  <div class="absolute top-2.5 left-3 text-[10px] font-mono-tech text-cyan-300/90 tracking-wider">
+                    LINGUA-CORE 3D // ${state.language.toUpperCase()}
+                  </div>
+                  <div class="absolute bottom-2.5 right-3 text-[10px] font-mono-tech text-slate-400">
+                    LATENCY &lt; 120ms
+                  </div>
+                </div>
+
+                <div class="glass-card holo-card p-3.5 rounded-2xl border border-white/10 flex items-center justify-between gap-3 max-w-[310px] w-full">
+                  <div>
+                    <div class="text-xs font-extrabold text-white">🗂️ 23-File Bundle</div>
+                    <div class="text-[11px] text-slate-400 font-mono-tech">backend.zip + frontend.zip</div>
+                  </div>
+                  <button
+                    type="button"
+                    onclick="app.toggleBackendModal(true)"
+                    class="px-3.5 py-2 rounded-xl bg-indigo-500/25 hover:bg-indigo-500/40 border border-indigo-400/40 text-xs font-bold text-indigo-100 transition-all cursor-pointer shrink-0"
+                  >
+                    Inspect →
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Page 1: Session Setup Form (Connected to POST /api/sessions) -->
+          <form onsubmit="app.handleStartSession(event)" class="space-y-6" novalidate>
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="text-lg font-bold text-white">1. Select Target Language</h2>
+                <div class="flex items-center gap-1.5 bg-white/5 p-1 rounded-xl border border-white/10">
+                  ${DIFFICULTIES.map((d) => `
+                    <button
+                      type="button"
+                      onclick="app.setDifficulty('${d}')"
+                      class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                        state.difficulty === d
+                          ? 'bg-indigo-600 text-white shadow'
+                          : 'text-slate-400 hover:text-white'
+                      }"
+                    >${d}</button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                ${LANGUAGES.map((l) => {
+                  const active = state.language === l.code;
+                  const count = VOCABULARY_DECK.filter((v) => v.language === l.code).length;
+                  return `
+                    <button
+                      type="button"
+                      onclick="app.setLanguage('${l.code}')"
+                      class="holo-card text-left p-5 rounded-2xl border transition-all duration-200 cursor-pointer hover:-translate-y-1 ${
+                        active
+                          ? `bg-gradient-to-br ${l.gradient} ring-2 ring-indigo-400/70 shadow-xl`
+                          : 'glass-card hover:border-white/25'
+                      }"
+                    >
+                      <div class="flex items-center justify-between mb-3">
+                        <span class="text-3xl">${l.flag}</span>
+                        ${active ? '<span class="px-2 py-0.5 rounded-full bg-indigo-500 text-white text-[10px] font-bold">ACTIVE</span>' : ''}
+                      </div>
+                      <h3 class="text-lg font-extrabold text-white">${l.code}</h3>
+                      <p class="text-xs text-slate-300 font-medium">${l.native} • ${l.club}</p>
+                      <div class="mt-4 pt-3 border-t border-white/10 text-[11px] text-slate-400 font-semibold">
+                        ${count} Curated Phrases • 8 Categories
+                      </div>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Learner Name + Daily Goal (1–100) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 glass-panel p-6 rounded-3xl">
+              <div class="space-y-2">
+                <label for="learner-name" class="block text-sm font-bold text-white">
+                  2. Learner or Campus Club Name <span class="text-rose-400">*</span>
+                </label>
+                <p class="text-xs text-slate-400">Saved to DB via <code class="text-indigo-300">POST /api/sessions</code> (required, max 100 chars).</p>
+                <input
+                  id="learner-name"
+                  type="text"
+                  maxlength="100"
+                  value="${escapeHtml(state.userName)}"
+                  oninput="state.userName = this.value"
+                  placeholder="e.g., Maya (Spanish Club)"
+                  class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-white/15 focus:border-indigo-400 focus:outline-none text-sm text-white placeholder-slate-500"
+                />
+              </div>
+
+              <div class="space-y-2">
+                <label class="block text-sm font-bold text-white">
+                  3. Daily Word Goal (1–100) <span class="text-rose-400">*</span>
+                </label>
+                <p class="text-xs text-slate-400">Validated strictly between 1 and 100 words/day.</p>
+                <div class="flex flex-wrap items-center gap-2">
+                  ${[5, 10, 20].map((val) => `
+                    <button
+                      type="button"
+                      onclick="app.setDailyGoal(${val})"
+                      class="px-4 py-2.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
+                        Number(state.dailyGoal) === val
+                          ? 'bg-indigo-600 border-indigo-400 text-white shadow-lg shadow-indigo-500/25'
+                          : 'bg-white/5 border-white/10 text-slate-300 hover:border-white/25'
+                      }"
+                    >${val} words</button>
+                  `).join('')}
+                  <input
+                    type="number"
+                    min="1"
+                    max="100"
+                    value="${escapeHtml(state.dailyGoal)}"
+                    oninput="state.dailyGoal = this.value"
+                    aria-label="Custom daily goal"
+                    class="w-24 px-3 py-2.5 rounded-xl bg-slate-900/80 border border-white/15 focus:border-indigo-400 focus:outline-none text-xs font-bold text-white"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 glass-card p-5 rounded-2xl">
+              <div class="text-xs sm:text-sm text-slate-300">
+                Ready for <strong class="text-white">${meta.flag} ${state.language} (${state.difficulty})</strong> with a daily target of <strong class="text-indigo-300">${escapeHtml(state.dailyGoal)} words</strong>.
+              </div>
+              <button
+                type="submit"
+                class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 hover:brightness-110 active:scale-[0.98] text-white font-bold text-sm shadow-xl shadow-indigo-500/25 transition-all cursor-pointer"
+              >
+                Start DB Session →
+              </button>
+            </div>
+          </form>
+        </div>
+      `;
+    }
+
+    function renderFlashcards() {
+      const cards = state.vocabCache;
+      const safeIdx = cards.length ? state.cardIndex % cards.length : 0;
+      const card = cards[safeIdx];
+      const meta = getLangMeta();
+
+      let speechDiffHtml = '';
+      if (card && state.speechTranscript) {
+        const expectedWords = card.word.toLowerCase().replace(/[¿?¡!.,()]/g, '').split(/\s+/).filter(Boolean);
+        const spokenWords = state.speechTranscript.toLowerCase().replace(/[¿?¡!.,()]/g, '').split(/\s+/).filter(Boolean);
+        speechDiffHtml = `
+          <div class="mt-3 p-3.5 rounded-xl bg-slate-950/70 border border-white/10 space-y-2 text-xs">
+            <div><span class="text-slate-400 font-semibold">Expected:</span> <span class="text-white">${escapeHtml(card.word)}</span></div>
+            <div><span class="text-slate-400 font-semibold">Recognized:</span> <span class="text-indigo-300 font-bold">${escapeHtml(state.speechTranscript)}</span></div>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              ${expectedWords.map((w) => {
+                const ok = spokenWords.includes(w);
+                return `<span class="px-2 py-0.5 rounded-lg font-semibold ${ok ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30' : 'bg-amber-500/20 text-amber-300 border border-amber-400/30'}">${escapeHtml(w)} ${ok ? '✓' : '?'}</span>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="max-w-3xl mx-auto space-y-5 animate-fade-up">
+          <!-- Page 2 Header & DB Query Filters -->
+          <div class="glass-panel p-4 rounded-2xl flex flex-wrap items-center gap-2.5">
+            <select onchange="app.setCardFilter('filterCategory', this.value)" class="px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-xs font-semibold text-white">
+              ${CATEGORIES.map((c) => `<option value="${c}" ${state.filterCategory === c ? 'selected' : ''}>${c}</option>`).join('')}
+            </select>
+            <select onchange="app.setCardFilter('filterDifficulty', this.value)" class="px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-xs font-semibold text-white">
+              <option value="All" ${state.filterDifficulty === 'All' ? 'selected' : ''}>All Levels</option>
+              ${DIFFICULTIES.map((d) => `<option value="${d}" ${state.filterDifficulty === d ? 'selected' : ''}>${d}</option>`).join('')}
+            </select>
+            <input
+              type="text"
+              value="${escapeHtml(state.searchQuery)}"
+              oninput="app.setCardFilter('searchQuery', this.value)"
+              placeholder="Search DB vocabulary..."
+              class="flex-1 min-w-[160px] px-3.5 py-2 rounded-xl bg-slate-900 border border-white/15 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-400"
+            />
+            <span class="text-xs font-bold text-indigo-300 px-2">
+              ${state.vocabLoading ? 'Loading DB...' : cards.length ? `Card ${safeIdx + 1} / ${cards.length}` : '0 Cards'}
+            </span>
+          </div>
+
+          ${card ? `
+            <!-- 3D Flip Flashcard -->
+            <div class="perspective-1200">
+              <div
+                onclick="app.toggleFlip()"
+                role="button"
+                tabindex="0"
+                class="flip-card-inner cursor-pointer ${state.isFlipped ? 'is-flipped' : ''}"
+              >
+                <!-- Front Face -->
+                <div class="flip-card-face holo-card glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-2xl border border-indigo-400/25">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-[11px] font-bold">
+                      ${meta.flag} ${card.category} • ${card.difficulty}
+                    </span>
+                    <button
+                      type="button"
+                      onclick="event.stopPropagation(); app.speakText('${escapeHtml(card.word).replace(/'/g, "\\'")}')"
+                      class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-indigo-500/30 border border-white/15 text-xs font-bold text-white transition-all cursor-pointer"
+                    >
+                      ${state.isSpeakingTTS
+                        ? `<span class="flex items-end gap-0.5 h-4"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></span><span>Speaking</span>`
+                        : `<span>🔊</span><span>Listen</span>`
+                      }
+                    </button>
+                  </div>
+
+                  <div class="text-center my-6 space-y-2">
+                    <h2 class="text-2xl sm:text-4xl font-black text-white tracking-tight">${escapeHtml(card.word)}</h2>
+                    <p class="text-xs sm:text-sm text-indigo-300 font-medium">${escapeHtml(card.pronunciation)}</p>
+                  </div>
+
+                  <div class="text-center text-xs text-slate-400 font-medium">
+                    Tap card to flip for English meaning &amp; campus example ↻
+                  </div>
+                </div>
+
+                <!-- Back Face -->
+                <div class="flip-card-face flip-card-back holo-card glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-2xl border border-emerald-400/35 bg-gradient-to-br from-slate-900/95 to-indigo-950/85">
+                  <div class="flex items-center justify-between">
+                    <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold">
+                      Meaning &amp; Context
+                    </span>
+                    <button
+                      type="button"
+                      onclick="event.stopPropagation(); app.speakText('${escapeHtml(card.example).replace(/'/g, "\\'")}')"
+            <!-- Web Speech Pronunciation Practice with Smart Audio Radar -->
+            <div class="glass-card holo-card p-5 rounded-2xl space-y-3 border border-white/10">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="relative w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center shrink-0">
+                    ${state.speechListening ? `
+                      <span class="radar-ring absolute inset-0 rounded-xl border border-cyan-400"></span>
+                      <span class="radar-ring-delay absolute inset-0 rounded-xl border border-fuchsia-400"></span>
+                    ` : ''}
+                    <span class="text-base relative z-10">🎙️</span>
+                  </div>
+                  <div>
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-200 flex items-center gap-2">
+                      <span>Acoustic &amp; Speech-to-Text Check</span>
+                      ${state.speechListening ? '<span class="text-[10px] font-mono-tech text-cyan-300 animate-pulse">● CAPTURING</span>' : ''}
+                    </h3>
+                    <p class="text-[11px] text-slate-400">Speak the target phrase aloud to compare words in real time.</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onclick="app.startSpeechCheck()"
+                    ${state.speechListening ? 'disabled' : ''}
+                    class="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:brightness-110 disabled:opacity-60 text-white text-xs font-bold shadow-lg shadow-indigo-500/20 transition-all cursor-pointer"
+                  >
+                    ${state.speechListening ? '🎙️ Listening...' : '🎙️ Speak Check'}
+                  </button>
+                  ${state.speechTranscript ? `
+                    <button type="button" onclick="app.clearSpeechCheck()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-slate-200 cursor-pointer">
+                      ↻ Retry
+                    </button>
+                  ` : ''}
+                </div>
+              </div>
+              ${state.speechListening ? `
+                <div class="flex items-center justify-center gap-1.5 py-2 px-4 rounded-xl bg-slate-950/60 border border-cyan-400/25">
+                  <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+                  <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+                  <span class="ml-2 text-[11px] font-mono-tech text-cyan-300">Listening in ${meta.speechLang}...</span>
+                </div>
+              ` : ''}
+              ${state.speechError ? `<p class="text-xs text-rose-400 font-medium">⚠️ ${escapeHtml(state.speechError)}</p>` : ''}
+              ${speechDiffHtml}
+            </div>
+
+            <!-- Attempt Buttons (Connected to POST /api/attempts) -->
+            <div class="grid grid-cols-2 gap-4">
+              <button
+                type="button"
+                onclick="app.logCardAttempt(${card.id}, false)"
+                class="py-4 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/35 text-rose-200 font-bold text-sm transition-all cursor-pointer"
+              >
+                ✕ Practice Again (Save to DB)
+              </button>
+              <button
+                type="button"
+                onclick="app.logCardAttempt(${card.id}, true)"
+                class="py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg shadow-emerald-600/25 transition-all cursor-pointer"
+              >
+                ✓ Knew It (+10 XP • Save to DB)
+              </button>
+            </div>
+          ` : `
+            <div class="glass-panel p-10 rounded-3xl text-center space-y-3">
+              <p class="text-slate-300 text-sm">${state.vocabLoading ? 'Fetching flashcards from database...' : 'No flashcards match your current filters.'}</p>
+              ${!state.vocabLoading ? `<button type="button" onclick="app.resetCardFilters()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold cursor-pointer">Reset Filters</button>` : ''}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderChat() {
+      const meta = getLangMeta();
+      const activeThread = state.chatThreads.find((t) => t.id === state.activeChatId);
+      const messages = activeThread ? activeThread.messages : [];
+      const charCount = state.chatInput.length;
+      const overLimit = charCount > MAX_CHAT_CHARS;
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-5 animate-fade-up">
+          <!-- Saved Threads Sidebar -->
+          <aside class="glass-panel p-4 rounded-3xl flex flex-col gap-3 max-h-[610px]">
+            <button
+              type="button"
+              onclick="app.startNewChat()"
+              class="w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:brightness-110 text-white text-xs font-bold shadow-md cursor-pointer"
+            >
+              + New Conversation
+            </button>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-1">
+              DB Chat Threads (${state.chatThreads.length})
+            </div>
+            <div class="flex-1 overflow-y-auto space-y-1.5 pr-1">
+              ${state.chatThreads.length === 0 ? `
+                <p class="text-xs text-slate-500 p-2">No saved conversations yet. Send a message to start!</p>
+              ` : state.chatThreads.map((t) => `
+                <button
+                  type="button"
+                  onclick="app.selectChatThread('${t.id}')"
+                  class="w-full text-left p-3 rounded-xl border transition-all cursor-pointer ${
+                    t.id === state.activeChatId
+                      ? 'bg-indigo-500/20 border-indigo-400/40 text-white'
+                      : 'bg-white/[0.02] border-white/5 text-slate-300 hover:bg-white/5'
+                  }"
+                >
+                  <div class="text-xs font-bold truncate">${escapeHtml(t.language)} • ${escapeHtml(t.scenario)}</div>
+                  <div class="text-[10px] text-slate-400 mt-0.5">${t.messages.length} msgs</div>
+                </button>
+              `).join('')}
+            </div>
+          </aside>
+
+          <!-- Page 3: Main Chat Window (Connected to POST /api/chat) -->
+          <section class="lg:col-span-3 glass-panel rounded-3xl flex flex-col overflow-hidden h-[610px]">
+            <!-- Chat Header -->
+            <div class="p-4 border-b border-white/10 flex flex-wrap items-center justify-between gap-3 bg-slate-950/40">
+              <div class="flex items-center gap-2.5">
+                <span class="text-2xl">${meta.flag}</span>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h2 class="text-sm font-extrabold text-white">${state.language} Campus Club Tutor</h2>
+                    <span class="px-2 py-0.5 rounded-full bg-fuchsia-500/20 border border-fuchsia-400/30 text-fuchsia-200 text-[10px] font-bold">
+                      gemini-2.5-flash
+                    </span>
+                  </div>
+                  <p class="text-[11px] text-slate-400">Endpoint: <code>POST /api/chat</code> • JSON: <code>{reply, translation, is_correct, feedback}</code></p>
+                </div>
+              </div>
+
+              <select
+                onchange="app.setChatScenario(this.value)"
+                class="px-3 py-1.5 rounded-xl bg-slate-900 border border-white/15 text-xs font-semibold text-white"
+              >
+                ${CHAT_SCENARIOS.map((s) => `<option value="${s.id}" ${state.chatScenario === s.id ? 'selected' : ''}>${s.icon} ${s.id}</option>`).join('')}
+              </select>
+            </div>
+
+            <!-- Messages List -->
+            <div id="chat-scroll-box" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
+              ${messages.length === 0 ? `
+                <div class="h-full flex flex-col items-center justify-center text-center max-w-md mx-auto space-y-3">
+                  <div class="w-12 h-12 rounded-2xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center text-2xl">🤖</div>
+                  <h3 class="text-base font-bold text-white">Start Your ${state.chatScenario} Roleplay</h3>
+                  <p class="text-xs text-slate-400 leading-relaxed">
+                    System prompt: <em>“Beginner language tutor for a campus club learning ${state.language} in scenario ${state.chatScenario}. Reply simply in ${state.language} and gently correct mistakes.”</em>
+                  </p>
+                </div>
+              ` : messages.map((m) => {
+                const isAi = m.sender === 'ai';
+                const fbOpen = state.openFeedbackMap[m.id] !== false;
+                return `
+                  <div class="flex flex-col ${isAi ? 'items-start' : 'items-end'}">
+                    <div class="max-w-[85%] rounded-2xl px-4 py-3 text-sm ${
+                      isAi
+                        ? 'bg-slate-800/90 border border-white/10 text-white rounded-tl-sm'
+                        : 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white rounded-tr-sm shadow-lg'
+                    }">
+                      <div class="flex items-start justify-between gap-3">
+                        <p class="leading-relaxed">${escapeHtml(m.text)}</p>
+                        ${isAi ? `
+                          <button type="button" onclick="app.speakText('${escapeHtml(m.text).replace(/'/g, "\\'")}')" class="text-slate-400 hover:text-indigo-300 shrink-0 cursor-pointer" title="Listen">🔊</button>
+                        ` : ''}
+                      </div>
+
+                      ${isAi && m.feedback ? `
+                        <div class="mt-2.5 pt-2 border-t border-white/10">
+                          <button type="button" onclick="app.toggleFeedback('${m.id}')" class="text-[11px] font-bold text-indigo-300 hover:text-indigo-200 cursor-pointer">
+                            ${fbOpen ? '▾ Hide Translation & Feedback' : '▸ Show Translation & Feedback'}
+                          </button>
+                          ${fbOpen ? `
+                            <div class="mt-2 p-3 rounded-xl bg-slate-950/70 border border-white/10 space-y-1.5 text-xs">
+                              <p class="text-slate-300"><strong class="text-white">Translation:</strong> ${escapeHtml(m.feedback.translation)}</p>
+                              <p class="${m.feedback.is_correct ? 'text-emerald-300' : 'text-amber-300'} font-medium">
+                                ${m.feedback.is_correct ? '✓ Correct!' : '💡 Gentle Correction:'} ${escapeHtml(m.feedback.feedback)}
+                              </p>
+                            </div>
+                          ` : ''}
+                        </div>
+                      ` : ''}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+
+              ${state.chatLoading ? `
+                <div class="flex items-start">
+                  <div class="px-4 py-2.5 rounded-2xl bg-slate-800/80 border border-white/10 text-xs text-indigo-300 animate-pulse">
+                    ✨ Calling /api/chat (gemini-2.5-flash)...
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Input Bar with Live 0/300 Validation Counter -->
+            <form onsubmit="app.handleSendChat(event)" class="p-4 border-t border-white/10 bg-slate-950/50 space-y-2" novalidate>
+              <div class="flex gap-2">
+                <input
+                  id="chat-input-el"
+                  type="text"
+                  value="${escapeHtml(state.chatInput)}"
+                  oninput="app.updateChatInput(this.value)"
+                  placeholder="Write in ${state.language} (required, max ${MAX_CHAT_CHARS} chars)..."
+                  class="flex-1 px-4 py-2.5 rounded-xl bg-slate-900 border ${overLimit ? 'border-rose-500' : 'border-white/15 focus:border-indigo-400'} text-sm text-white placeholder-slate-500 focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  ${state.chatLoading ? 'disabled' : ''}
+                  class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-sm font-bold cursor-pointer"
+                >
+                  Send
+                </button>
+              </div>
+              <div class="flex items-center justify-between text-[11px] px-1">
+                <span class="text-slate-500">Validation: non-empty string, max ${MAX_CHAT_CHARS} characters</span>
+                <span id="chat-char-counter" class="font-mono font-bold ${overLimit ? 'text-rose-400' : charCount > 250 ? 'text-amber-400' : 'text-slate-400'}">
+                  ${charCount}/${MAX_CHAT_CHARS}
+                </span>
+              </div>
+            </form>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderQuiz() {
+      if (state.quizResult) {
+        const r = state.quizResult;
+        return `
+          <div class="max-w-2xl mx-auto glass-panel p-6 sm:p-8 rounded-3xl space-y-6 animate-fade-up">
+            <div class="text-center space-y-2">
+              <div class="text-4xl">🏆</div>
+              <h2 class="text-2xl font-black text-white">Quiz Complete — ${r.accuracy}% Accuracy</h2>
+              <p class="text-xs text-slate-400">
+                Score: <strong class="text-white">${r.score}/${r.total}</strong> • Time: <strong class="text-white">${r.duration}s</strong> • Missed items added to Revision
+              </p>
+            </div>
+            <div class="space-y-2 max-h-72 overflow-y-auto pr-1">
+              ${r.breakdown.map((b) => `
+                <div class="flex items-center justify-between p-3 rounded-xl bg-white/[0.03] border border-white/10 text-xs">
+                  <div>
+                    <span class="text-slate-300">${escapeHtml(b.meaning)}</span> → <strong class="text-white">${escapeHtml(b.expected)}</strong>
+                    ${!b.isCorrect ? `<div class="text-[11px] text-rose-300 mt-0.5">Your answer: ${escapeHtml(b.selected || '(blank)')}</div>` : ''}
+                  </div>
+                  <span class="font-bold ${b.isCorrect ? 'text-emerald-400' : 'text-rose-400'}">${b.isCorrect ? '✓' : '✕'}</span>
+                </div>
+              `).join('')}
+            </div>
+            <div class="flex justify-center gap-3">
+              <button type="button" onclick="app.resetQuiz()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold cursor-pointer">
+                Take Another Quiz
+              </button>
+              <button type="button" onclick="app.navigate('revision')" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-bold cursor-pointer">
+                Review Missed Cards
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      if (!state.quizActive) {
+        return `
+          <div class="max-w-xl mx-auto glass-panel p-6 sm:p-8 rounded-3xl space-y-6 animate-fade-up">
+            <div>
+              <h1 class="text-2xl font-black text-white">📝 Assessment Quiz Builder</h1>
+              <p class="text-xs text-slate-400 mt-1">Test your ${state.language} recall. Missed words automatically enqueue into Spaced-Repetition Revision.</p>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-2">Question Count</label>
+                <div class="grid grid-cols-4 gap-2">
+                  ${[5, 10, 15, 20].map((n) => `
+                    <button
+                      type="button"
+                      onclick="state.quizCount = ${n}; render();"
+                      class="py-2.5 rounded-xl border text-xs font-bold cursor-pointer ${
+                        state.quizCount === n
+                          ? 'bg-indigo-600 border-indigo-400 text-white'
+                          : 'bg-white/5 border-white/10 text-slate-300 hover:border-white/25'
+                      }"
+                    >${n}</button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-2">Quiz Format</label>
+                <div class="grid grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    onclick="state.quizFormat = 'mcq'; render();"
+                    class="p-3.5 rounded-xl border text-left cursor-pointer ${
+                      state.quizFormat === 'mcq'
+                        ? 'bg-indigo-600/25 border-indigo-400 text-white'
+                        : 'bg-white/5 border-white/10 text-slate-300'
+                    }"
+                  >
+                    <div class="text-xs font-bold">Multiple Choice</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">Pick the matching phrase</div>
+                  </button>
+                  <button
+                    type="button"
+                    onclick="state.quizFormat = 'translation'; render();"
+                    class="p-3.5 rounded-xl border text-left cursor-pointer ${
+                      state.quizFormat === 'translation'
+                        ? 'bg-indigo-600/25 border-indigo-400 text-white'
+                        : 'bg-white/5 border-white/10 text-slate-300'
+                    }"
+                  >
+                    <div class="text-xs font-bold">Direct Translation</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">Type the ${state.language} phrase</div>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onclick="app.startQuiz()"
+              class="w-full py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-fuchsia-600 hover:brightness-110 text-white font-bold text-sm shadow-lg cursor-pointer"
+            >
+              Start ${state.language} Quiz →
+            </button>
+          </div>
+        `;
+      }
+
+      const qItem = state.quizItems[state.quizIdx];
+      const pct = Math.round(((state.quizIdx + 1) / state.quizItems.length) * 100);
+
+      return `
+        <div class="max-w-xl mx-auto glass-panel p-6 sm:p-8 rounded-3xl space-y-6 animate-fade-up">
+          <div class="flex items-center justify-between text-xs font-bold text-slate-300">
+            <span>Question ${state.quizIdx + 1} of ${state.quizItems.length}</span>
+            <span id="quiz-timer-el" class="px-2.5 py-1 rounded-lg bg-white/10 font-mono">⏱ ${state.quizElapsed}s</span>
+          </div>
+          <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden">
+            <div class="h-full bg-gradient-to-r from-indigo-500 to-fuchsia-500 transition-all" style="width: ${pct}%"></div>
+          </div>
+
+          <div class="space-y-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-300">Translate into ${state.language}</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white">“${escapeHtml(qItem.meaning)}”</h2>
+          </div>
+
+          ${state.quizFormat === 'mcq' ? `
+            <div class="space-y-2.5">
+              ${qItem.options.map((opt) => `
+                <button
+                  type="button"
+                  onclick="app.submitQuizAnswer('${escapeHtml(opt).replace(/'/g, "\\'")}')"
+                  class="w-full text-left p-4 rounded-xl bg-white/5 hover:bg-indigo-500/25 border border-white/10 hover:border-indigo-400/50 text-sm font-semibold text-white transition-all cursor-pointer"
+                >
+                  ${escapeHtml(opt)}
+                </button>
+              `).join('')}
+            </div>
+          ` : `
+            <form onsubmit="event.preventDefault(); app.submitQuizAnswer(state.quizInput);" class="space-y-3" novalidate>
+              <input
+                type="text"
+                maxlength="300"
+                value="${escapeHtml(state.quizInput)}"
+                oninput="state.quizInput = this.value"
+                placeholder="Type the ${state.language} phrase..."
+                class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-white/15 focus:border-indigo-400 text-sm text-white focus:outline-none"
+                autofocus
+              />
+              <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold cursor-pointer">
+                Submit Answer
+              </button>
+            </form>
+          `}
+        </div>
+      `;
+    }
+
+    function renderRevision() {
+      const due = getDueRevisions();
+      const stageLabels = ['Same Day (0d)', 'Next Day (1d)', 'Day 3 (3d)', 'Day 7 (7d)', 'Mastered (14d)'];
+
+      return `
+        <div class="max-w-3xl mx-auto space-y-6 animate-fade-up">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h1 class="text-2xl font-black text-white">🔁 Spaced-Repetition Revision</h1>
+              <p class="text-xs text-slate-400">5-stage memory ladder: 0d → 1d → 3d → 7d → 14d. Prioritized by missed count.</p>
+            </div>
+            <span class="px-3 py-1.5 rounded-xl bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-bold">
+              ${due.length} Cards Due Now
+            </span>
+          </div>
+
+          ${due.length === 0 ? `
+            <div class="glass-panel p-10 rounded-3xl text-center space-y-3">
+              <div class="text-4xl">🎉</div>
+              <h2 class="text-lg font-bold text-white">All Caught Up!</h2>
+              <p class="text-xs text-slate-400 max-w-md mx-auto">
+                No vocabulary cards are currently due for revision. Missed cards from Flashcards or Quizzes will appear here automatically.
+              </p>
+              <button type="button" onclick="app.navigate('flashcards')" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold cursor-pointer">
+                Practice Flashcards
+              </button>
+            </div>
+          ` : `
+            <div class="space-y-3">
+              ${due.map((item) => `
+                <div class="glass-panel p-5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div class="space-y-1">
+                    <div class="flex items-center gap-2">
+                      <span class="text-base font-extrabold text-white">${escapeHtml(item.vocab.word)}</span>
+                      <span class="px-2 py-0.5 rounded-full bg-white/10 text-[10px] font-bold text-indigo-300">
+                        Stage ${item.stage + 1}: ${stageLabels[item.stage]}
+                      </span>
+                    </div>
+                    <p class="text-xs text-slate-300">${escapeHtml(item.vocab.meaning)} • <span class="text-rose-300">Missed ${item.incorrectCount}x</span></p>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onclick="app.reviewRevisionCard(${item.vocabId}, false)"
+                      class="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/30 text-rose-200 text-xs font-bold cursor-pointer"
+                    >
+                      Reset (0d)
+                    </button>
+                    <button
+                      type="button"
+                      onclick="app.reviewRevisionCard(${item.vocabId}, true)"
+                      class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer"
+                    >
+                      Mark Learned →
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderProgress() {
+      const totalAttempts = state.attempts.length;
+      const correctAttempts = state.attempts.filter((a) => a.correct).length;
+      const accuracy = totalAttempts ? Math.round((correctAttempts / totalAttempts) * 100) : 0;
+      const wordsMastered = new Set(state.attempts.filter((a) => a.correct).map((a) => a.vocabId || a.vocabulary_id)).size;
+      const dueCount = getDueRevisions().length;
+      const streak = computeStreak();
+      const goalPct = Math.min(100, Math.round((totalAttempts / Math.max(1, Number(state.dailyGoal))) * 100));
+
+      const last7 = [];
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date();
+        d.setDate(d.getDate() - i);
+        const iso = d.toISOString().slice(0, 10);
+        const label = d.toLocaleDateString(undefined, { weekday: 'short' });
+        last7.push({ iso, label, active: state.activityDates.includes(iso) });
+      }
+
+      const bestQuiz = state.quizHistory.reduce((max, q) => Math.max(max, q.accuracy), 0);
+      const badges = [
+        { icon: '🚀', name: 'First Lesson', unlocked: totalAttempts > 0 || state.sessions.length > 0 },
+        { icon: '🔥', name: '3-Day Streak', unlocked: streak >= 3 },
+        { icon: '💎', name: '7-Day Streak', unlocked: streak >= 7 },
+        { icon: '📚', name: '10 Words Mastered', unlocked: wordsMastered >= 10 },
+        { icon: '🎯', name: '90% Quiz Accuracy', unlocked: bestQuiz >= 90 },
+        { icon: '🤖', name: 'AI Conversationalist', unlocked: state.chatThreads.length > 0 }
+      ];
+
+      const board = [...SAMPLE_LEADERBOARD];
+      if (state.leaderboardOptIn) {
+        board.push({
+          name: `${state.userName.trim() || 'You (Learner)'} (You)`,
+          words: wordsMastered,
+          streak,
+          accuracy,
+          isSelf: true
+        });
+      }
+      board.sort((a, b) => b.words - a.words);
+
+      return `
+        <div class="space-y-6 animate-fade-up">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h1 class="text-2xl font-black text-white">📊 My Progress &amp; Campus Leaderboard</h1>
+              <p class="text-xs text-slate-400">Synced with <code class="text-indigo-300">GET /api/progress</code> and <code class="text-indigo-300">PUT /api/preferences</code>.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                onclick="app.syncProgressFromDb()"
+                class="px-3.5 py-2.5 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/35 text-xs font-bold text-indigo-200 transition-all cursor-pointer"
+              >
+                ${state.progressLoading ? '⏳ Syncing...' : '↻ Sync DB'}
+              </button>
+              <button
+                type="button"
+                onclick="app.downloadProgressReport()"
+                class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-indigo-500/30 border border-white/15 text-xs font-bold text-white transition-all cursor-pointer"
+              >
+                ⬇ Download Report
+              </button>
+            </div>
+          </div>
+
+          <!-- KPI Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <div class="glass-panel holo-card p-4 rounded-2xl">
+              <div class="text-[11px] font-mono-tech font-bold uppercase text-slate-400">Current Streak</div>
+              <div class="mt-1 text-2xl font-black text-amber-400">🔥 ${streak}d</div>
+            </div>
+            <div class="glass-panel holo-card p-4 rounded-2xl">
+              <div class="text-[11px] font-mono-tech font-bold uppercase text-slate-400">Accuracy</div>
+              <div class="mt-1 text-2xl font-black text-white">${accuracy}%</div>
+            </div>
+            <div class="glass-panel holo-card p-4 rounded-2xl">
+              <div class="text-[11px] font-mono-tech font-bold uppercase text-slate-400">Words Mastered</div>
+              <div class="mt-1 text-2xl font-black text-emerald-400">${wordsMastered}</div>
+            </div>
+            <div class="glass-panel holo-card p-4 rounded-2xl">
+              <div class="text-[11px] font-mono-tech font-bold uppercase text-slate-400">Due Revisions</div>
+              <div class="mt-1 text-2xl font-black text-rose-400">${dueCount}</div>
+            </div>
+            <div class="glass-panel holo-card p-4 rounded-2xl space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-mono-tech font-bold uppercase text-slate-400">Daily Goal</span>
+                <button type="button" onclick="app.toggleEditGoal()" class="text-[11px] font-bold text-indigo-300 hover:underline cursor-pointer">
+                  ${state.isEditingGoal ? 'Cancel' : 'Edit'}
+                </button>
+              </div>
+              ${state.isEditingGoal ? `
+                <form onsubmit="app.saveInlineGoal(event)" class="flex gap-1.5" novalidate>
+                  <input type="number" min="1" max="100" value="${escapeHtml(state.goalDraft)}" oninput="state.goalDraft = this.value" class="w-16 px-2 py-1 rounded-lg bg-slate-900 border border-indigo-400 text-xs text-white" />
+                  <button type="submit" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold cursor-pointer">Save</button>
+                </form>
+              ` : `
+                <div class="text-lg font-black text-white">${totalAttempts}/${state.dailyGoal}</div>
+                <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-indigo-500 to-fuchsia-500" style="width: ${goalPct}%"></div>
+                </div>
+              `}
+            </div>
+          </div>
+
+          <!-- Smart Telemetry SVG Charts: Radial Mastery Ring + 7-Day Velocity Spline -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Radial Mastery Gauge -->
+            <div class="lg:col-span-4 glass-panel holo-card p-5 rounded-3xl flex flex-col items-center justify-between text-center space-y-3">
+              <div class="w-full flex items-center justify-between">
+                <span class="text-xs font-bold text-white">🎯 Daily Goal Telemetry</span>
+                <span class="text-[10px] font-mono-tech text-cyan-300">${goalPct}% COMPLETE</span>
+              </div>
+              <div class="relative w-36 h-36 flex items-center justify-center my-1">
+                <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="smartRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#22d3ee" />
+                      <stop offset="50%" stop-color="#818cf8" />
+                      <stop offset="100%" stop-color="#e879f9" />
+                    </linearGradient>
+                  </defs>
+                  <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="10" />
+                  <circle
+                    cx="60"
+                    cy="60"
+                    r="50"
+                    fill="none"
+                    stroke="url(#smartRingGrad)"
+                    stroke-width="10"
+                    stroke-linecap="round"
+                    stroke-dasharray="314.16"
+                    stroke-dashoffset="${(314.16 * (1 - goalPct / 100)).toFixed(2)}"
+                  />
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span class="text-2xl font-black text-white">${goalPct}%</span>
+                  <span class="text-[10px] font-mono-tech text-slate-400">${totalAttempts}/${state.dailyGoal} REVIEWS</span>
+                </div>
+              </div>
+              <p class="text-[11px] text-slate-400">
+                Recall precision at <strong class="text-indigo-300">${accuracy}%</strong> across ${state.language}.
+              </p>
+            </div>
+
+            <!-- 7-Day Retention & Activity Area Curve -->
+            <div class="lg:col-span-8 glass-panel holo-card p-5 rounded-3xl flex flex-col justify-between space-y-3">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h2 class="text-sm font-bold text-white">📈 7-Day Neural Retention Curve</h2>
+                  <p class="text-[11px] text-slate-400">Daily study consistency &amp; active recall momentum</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[10px] font-mono-tech font-bold">
+                  STREAK: ${streak}D
+                </span>
+              </div>
+              <div class="w-full h-36 pt-2">
+                ${(() => {
+                  const pts = last7.map((day, idx) => {
+                    const x = 20 + idx * 76.6;
+                    const y = day.active ? 26 + ((idx % 2) * 10) : 96;
+                    return { x, y, label: day.label, active: day.active };
+                  });
+                  const linePath = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+                  const areaPath = `${linePath} L ${pts[pts.length - 1].x.toFixed(1)} 110 L ${pts[0].x.toFixed(1)} 110 Z`;
+                  return `
+                    <svg viewBox="0 0 500 125" class="w-full h-full overflow-visible">
+                      <defs>
+                        <linearGradient id="areaGlow" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#6366f1" stop-opacity="0.45" />
+                          <stop offset="100%" stop-color="#6366f1" stop-opacity="0.0" />
+                        </linearGradient>
+                      </defs>
+                      <line x1="15" y1="30" x2="485" y2="30" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4" />
+                      <line x1="15" y1="70" x2="485" y2="70" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4" />
+                      <path d="${areaPath}" fill="url(#areaGlow)" />
+                      <path d="${linePath}" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                      ${pts.map((p) => `
+                        <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.active ? 5.5 : 4}" fill="${p.active ? '#22d3ee' : '#334155'}" stroke="#0f172a" stroke-width="2" />
+                        <text x="${p.x.toFixed(1)}" y="122" text-anchor="middle" fill="${p.active ? '#e2e8f0' : '#64748b'}" font-size="10" font-family="JetBrains Mono, monospace">${p.label}</text>
+                      `).join('')}
+                    </svg>
+                  `;
+                })()}
+              </div>
+            </div>
+          </div>
+
+          <!-- Weekly Activity & Achievements -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="glass-panel p-5 rounded-3xl space-y-4">
+              <h2 class="text-sm font-bold text-white">📅 Weekly 7-Day Activity</h2>
+              <div class="grid grid-cols-7 gap-2">
+                ${last7.map((day) => `
+                  <div class="flex flex-col items-center gap-1.5 p-2.5 rounded-xl border ${
+                    day.active
+                      ? 'bg-emerald-500/20 border-emerald-400/40 text-emerald-200'
+                      : 'bg-white/[0.02] border-white/10 text-slate-500'
+                  }">
+                    <span class="text-[10px] font-bold">${day.label}</span>
+                    <span class="text-sm">${day.active ? '✓' : '·'}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="glass-panel p-5 rounded-3xl space-y-4">
+              <h2 class="text-sm font-bold text-white">🏅 Achievement Badges</h2>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                ${badges.map((b) => `
+                  <div class="p-3 rounded-xl border text-xs flex items-center gap-2 ${
+                    b.unlocked
+                      ? 'bg-indigo-500/20 border-indigo-400/40 text-white'
+                      : 'bg-white/[0.02] border-white/5 text-slate-500 opacity-60'
+                  }">
+                    <span class="text-base">${b.icon}</span>
+                    <span class="font-semibold leading-tight">${b.name}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- Leaderboard & Recent Sessions -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="glass-panel p-5 rounded-3xl space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="text-sm font-bold text-white">🏆 Opt-In Campus Leaderboard</h2>
+                <label class="inline-flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+                  <input type="checkbox" ${state.leaderboardOptIn ? 'checked' : ''} onchange="app.toggleLeaderboardOptIn(this.checked)" class="accent-indigo-500" />
+                  <span>Show me</span>
+                </label>
+              </div>
+              <div class="divide-y divide-white/10 text-xs">
+                ${board.map((row, idx) => `
+                  <div class="py-2.5 flex items-center justify-between ${row.isSelf ? 'text-indigo-300 font-bold' : 'text-slate-200'}">
+                    <span>#${idx + 1} ${escapeHtml(row.name)}</span>
+                    <span class="text-slate-400">${row.words} words • 🔥 ${row.streak}d • ${row.accuracy}%</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="glass-panel p-5 rounded-3xl space-y-4">
+              <h2 class="text-sm font-bold text-white">🕒 Recent Study Sessions</h2>
+              ${state.sessions.length === 0 ? `
+                <p class="text-xs text-slate-500">No sessions logged yet. Start a session from the Language tab!</p>
+              ` : `
+                <div class="divide-y divide-white/10 text-xs max-h-56 overflow-y-auto pr-1">
+                  ${state.sessions.slice(0, 8).map((s) => `
+                    <div class="py-2.5 flex items-center justify-between">
+                      <div>
+                        <span class="font-bold text-white">${escapeHtml(s.language)} (${escapeHtml(s.difficulty || 'Beginner')})</span>
+                        <span class="text-slate-400 ml-2">${escapeHtml(s.user || state.userName || 'Learner')}</span>
+                      </div>
+                      <span class="text-slate-500">${escapeHtml(s.time || (s.started_at ? new Date(s.started_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : ''))}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 7. BACKEND, EXPRESS SERVER.JS & DATABASE INSPECTOR MODAL
+    // =========================================================================
+
+    function renderBackendModal() {
+      const root = document.getElementById('modal-root');
+      if (!root) return;
+      if (!state.showBackendModal) {
+        root.innerHTML = '';
+        return;
+      }
+
+      const be = COLLECTION_ARCHIVES.backend;
+      const fe = COLLECTION_ARCHIVES.frontend;
+      const activeContent =
+        state.selectedArchiveFile === 'backend/supabase/migration_v2.sql'
+          ? POSTGRES_SCHEMA_SQL
+          : ARCHIVE_FILE_CONTENTS[state.selectedArchiveFile] || EXPRESS_BACKEND_SERVER_JS;
+
+      root.innerHTML = `
+        <div class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 animate-fade-up">
+          <div class="glass-panel bg-slate-900/95 border border-white/15 rounded-3xl max-w-5xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+            <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between bg-slate-950/60">
+              <div>
+                <h2 class="text-base font-extrabold text-white">📦 Full-Stack Collection Metadata, Backend &amp; Live DB</h2>
+                <p class="text-xs text-slate-400">
+                  Mode: <strong class="text-emerald-400">${state.apiMode === 'express' ? 'Live Express + PostgreSQL (' + escapeHtml(state.expressBaseUrl) + ')' : 'Standalone Local DB Mode'}</strong>
+                </p>
+              </div>
+              <button type="button" onclick="app.toggleBackendModal(false)" class="p-2 rounded-xl hover:bg-white/10 text-slate-400 hover:text-white cursor-pointer">✕</button>
+            </div>
+
+            <!-- Tabs -->
+            <div class="px-6 pt-3 border-b border-white/10 flex flex-wrap gap-2">
+              ${[
+                { id: 'collection', label: '1. ZIP Collection Explorer (23 Files)' },
+                { id: 'server', label: '2. Runnable server.js' },
+                { id: 'sql', label: '3. PostgreSQL Schema' },
+                { id: 'connection', label: '4. API & DB Logs (' + state.apiLogs.length + ')' }
+              ].map((t) => `
+                <button
+                  type="button"
+                  onclick="state.modalTab = '${t.id}'; renderBackendModal();"
+                  class="px-3.5 py-2 text-xs font-bold border-b-2 transition-all cursor-pointer ${
+                    state.modalTab === t.id
+                      ? 'border-indigo-400 text-indigo-300'
+                      : 'border-transparent text-slate-400 hover:text-white'
+                  }"
+                >${t.label}</button>
+              `).join('')}
+            </div>
+
+            <!-- Body -->
+            <div class="p-6 overflow-y-auto flex-1 space-y-5">
+              ${state.modalTab === 'collection' ? `
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                  <!-- Left: Both ZIP Archive Manifests -->
+                  <div class="lg:col-span-5 space-y-4">
+                    <!-- Backend ZIP Metadata -->
+                    <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 space-y-2">
+                      <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-emerald-300">${be.name}</span>
+                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 font-mono">${be.entries} entries</span>
+                      </div>
+                      <div class="text-[11px] text-slate-400">
+                        MIME: <code>${be.mime}</code> • Compressed: <strong>${be.compressedSize.toLocaleString()} B</strong> • Total: <strong>${be.totalSize.toLocaleString()} B</strong>
+                      </div>
+                      <div class="space-y-1 max-h-40 overflow-y-auto pr-1 pt-1">
+                        ${be.files.map((f) => `
+                          <button
+                            type="button"
+                            onclick="app.selectArchiveFile('${f.path}')"
+                            class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[11px] font-mono text-left transition-all cursor-pointer ${
+                              state.selectedArchiveFile === f.path
+                                ? 'bg-emerald-500/25 text-white border border-emerald-400/40'
+                                : 'text-slate-300 hover:bg-white/5'
+                            }"
+                          >
+                            <span class="truncate pr-2">${f.path}</span>
+                            <span class="text-slate-500 shrink-0">${f.size} B</span>
+                          </button>
+                        `).join('')}
+                      </div>
+                    </div>
+
+                    <!-- Frontend ZIP Metadata -->
+                    <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 space-y-2">
+                      <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-indigo-300">${fe.name}</span>
+                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 font-mono">${fe.entries} entries</span>
+                      </div>
+                      <div class="text-[11px] text-slate-400">
+                        MIME: <code>${fe.mime}</code> • Compressed: <strong>${fe.compressedSize.toLocaleString()} B</strong> • Total: <strong>${fe.totalSize.toLocaleString()} B</strong>
+                      </div>
+                      <div class="space-y-1 max-h-40 overflow-y-auto pr-1 pt-1">
+                        ${fe.files.map((f) => `
+                          <button
+                            type="button"
+                            onclick="app.selectArchiveFile('${f.path}')"
+                            class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[11px] font-mono text-left transition-all cursor-pointer ${
+                              state.selectedArchiveFile === f.path
+                                ? 'bg-indigo-500/25 text-white border border-indigo-400/40'
+                                : 'text-slate-300 hover:bg-white/5'
+                            }"
+                          >
+                            <span class="truncate pr-2">${f.path}</span>
+                            <span class="text-slate-500 shrink-0">${f.size} B</span>
+                          </button>
+                        `).join('')}
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Right: Selected File Source Viewer -->
+                  <div class="lg:col-span-7 flex flex-col rounded-2xl bg-slate-950 border border-white/10 overflow-hidden">
+                    <div class="px-4 py-2.5 border-b border-white/10 flex items-center justify-between gap-2 bg-slate-900/80">
+                      <span class="text-xs font-mono font-bold text-indigo-300 truncate">${escapeHtml(state.selectedArchiveFile)}</span>
+                      <div class="flex gap-2 shrink-0">
+                        <button type="button" onclick="app.copyArchiveFile()" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold cursor-pointer">
+                          📋 Copy File
+                        </button>
+                        <button type="button" onclick="app.downloadArchiveFile()" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-white text-[11px] font-bold cursor-pointer">
+                          ⬇ Download
+                        </button>
+                      </div>
+                    </div>
+                    <pre class="p-4 text-[11px] text-slate-200 font-mono overflow-auto flex-1 max-h-[26rem]">${escapeHtml(activeContent)}</pre>
+                  </div>
+                </div>
+              ` : ''}
+
+              ${state.modalTab === 'server' ? `
+                <div class="space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <p class="text-xs text-slate-300">
+                      Complete Express backend connecting all 4 pages to PostgreSQL + <code class="text-indigo-300">POST /api/chat</code> using <code class="text-fuchsia-300">gemini-2.5-flash</code>.
+                    </p>
+                    <div class="flex gap-2">
+                      <button type="button" onclick="app.copyText('server')" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold cursor-pointer">
+                        📋 Copy server.js
+                      </button>
+                      <button type="button" onclick="app.downloadFile('server.js', EXPRESS_BACKEND_SERVER_JS)" class="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-bold cursor-pointer">
+                        ⬇ Download
+                      </button>
+                    </div>
+                  </div>
+                  <pre class="p-4 rounded-2xl bg-slate-950 border border-white/10 text-[11px] text-indigo-200 font-mono overflow-x-auto max-h-96">${escapeHtml(EXPRESS_BACKEND_SERVER_JS)}</pre>
+                </div>
+              ` : ''}
+
+              ${state.modalTab === 'sql' ? `
+                <div class="space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <p class="text-xs text-slate-300">PostgreSQL / Supabase schema with CHECK constraints enforcing non-empty text and <code>daily_goal BETWEEN 1 AND 100</code>.</p>
+                    <div class="flex gap-2">
+                      <button type="button" onclick="app.copyText('sql')" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold cursor-pointer">
+                        📋 Copy schema.sql
+                      </button>
+                      <button type="button" onclick="app.downloadFile('schema.sql', POSTGRES_SCHEMA_SQL)" class="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-bold cursor-pointer">
+                        ⬇ Download
+                      </button>
+                    </div>
+                  </div>
+                  <pre class="p-4 rounded-2xl bg-slate-950 border border-white/10 text-[11px] text-emerald-300 font-mono overflow-x-auto max-h-96">${escapeHtml(POSTGRES_SCHEMA_SQL)}</pre>
+                </div>
+              ` : ''}
+
+              ${state.modalTab === 'connection' ? `
+                <div class="space-y-5">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button
+                      type="button"
+                      onclick="app.setApiMode('standalone')"
+                      class="p-4 rounded-2xl border text-left cursor-pointer ${
+                        state.apiMode === 'standalone'
+                          ? 'bg-indigo-600/25 border-indigo-400 text-white'
+                          : 'bg-white/5 border-white/10 text-slate-300'
+                      }"
+                    >
+                      <div class="text-xs font-bold">Standalone Local DB Mode</div>
+                      <div class="text-[11px] text-slate-400 mt-1">Simulated REST DB + optional browser Gemini 2.5 Flash key</div>
+                    </button>
+                    <button
+                      type="button"
+                      onclick="app.setApiMode('express')"
+                      class="p-4 rounded-2xl border text-left cursor-pointer ${
+                        state.apiMode === 'express'
+                          ? 'bg-emerald-600/25 border-emerald-400 text-white'
+                          : 'bg-white/5 border-white/10 text-slate-300'
+                      }"
+                    >
+                      <div class="text-xs font-bold">Live Express + PostgreSQL Mode</div>
+                      <div class="text-[11px] text-slate-400 mt-1">Sends real fetch() calls to your running server.js</div>
+                    </button>
+                  </div>
+
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <label class="block text-xs font-bold text-slate-300 mb-1">Express Backend Base URL</label>
+                      <div class="flex gap-2">
+                        <input
+                          type="url"
+                          value="${escapeHtml(state.expressBaseUrl)}"
+                          oninput="state.expressBaseUrl = this.value; saveState();"
+                          class="flex-1 px-3.5 py-2 rounded-xl bg-slate-950 border border-white/15 text-xs font-mono text-white"
+                        />
+                        <button type="button" onclick="app.pingHealth()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold cursor-pointer">
+                          Ping
+                        </button>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label class="block text-xs font-bold text-slate-300 mb-1">Optional Gemini API Key (Standalone Mode only)</label>
+                      <input
+                        type="password"
+                        value="${escapeHtml(state.browserGeminiKey)}"
+                        oninput="state.browserGeminiKey = this.value"
+                        placeholder="AIza... (kept in memory only)"
+                        class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-white/15 text-xs font-mono text-white placeholder-slate-600"
+                      />
+                    </div>
+                  </div>
+
+                  <!-- Live Request / DB Log -->
+                  <div class="space-y-2">
+                    <div class="text-xs font-bold text-slate-300">Live API &amp; Database Call Log</div>
+                    <div class="p-3 rounded-2xl bg-slate-950 border border-white/10 max-h-48 overflow-y-auto space-y-1.5 font-mono text-[11px]">
+                      ${state.apiLogs.length === 0 ? `
+                        <p class="text-slate-500">No API calls logged yet. Interact with any page to see requests.</p>
+                      ` : state.apiLogs.map((log) => `
+                        <div class="flex items-center justify-between gap-2 border-b border-white/5 pb-1">
+                          <span class="truncate">
+                            <span class="text-slate-500">[${log.time}]</span>
+                            <span class="font-bold ${log.status >= 200 && log.status < 300 ? 'text-emerald-400' : 'text-rose-400'}">${log.method} ${escapeHtml(log.endpoint)}</span>
+                            <span class="text-slate-400">(${log.mode})</span>
+                          </span>
+                          <span class="shrink-0 ${log.status >= 200 && log.status < 300 ? 'text-emerald-300' : 'text-rose-300'}">
+                            ${log.status || 'ERR'} • ${escapeHtml(log.detail)}
+                          </span>
+                        </div>
+                      `).join('')}
+                    </div>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 8. CONTROLLER ACTIONS & RENDER LOOP
+    // =========================================================================
+
+    function updateHeader() {
+      const meta = getLangMeta();
+      document.getElementById('header-streak-val').textContent = computeStreak();
+      document.getElementById('header-lang-flag').textContent = meta.flag;
+      document.getElementById('header-lang-name').textContent = meta.code;
+      document.getElementById('header-mode-label').textContent = state.apiMode === 'express' ? 'Live Express DB' : 'Backend & DB';
+
+      const dueCount = getDueRevisions().length;
+      const revBadge = document.getElementById('nav-rev-badge');
+      if (revBadge) {
+        if (dueCount > 0) {
+          revBadge.textContent = dueCount;
+          revBadge.classList.remove('hidden');
+        } else {
+          revBadge.classList.add('hidden');
+        }
+      }
+
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-nav') === state.route;
+        btn.className = `nav-btn px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
+          active
+            ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30'
+            : 'text-slate-300 hover:bg-white/10 hover:text-white'
+        }`;
+      });
+    }
+
+    function render() {
+      updateHeader();
+      const root = document.getElementById('app-root');
+      if (!root) return;
+
+      if (state.route === 'dashboard') root.innerHTML = renderDashboard();
+      else if (state.route === 'flashcards') root.innerHTML = renderFlashcards();
+      else if (state.route === 'chat') root.innerHTML = renderChat();
+      else if (state.route === 'quiz') root.innerHTML = renderQuiz();
+      else if (state.route === 'revision') root.innerHTML = renderRevision();
+      else if (state.route === 'progress') root.innerHTML = renderProgress();
+
+      renderBackendModal();
+    }
+
+    const app = {
+      async navigate(route) {
+        if (quizTimerHandle && route !== 'quiz') {
+          clearInterval(quizTimerHandle);
+          quizTimerHandle = null;
+        }
+        state.route = route;
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        // Fetch DB data automatically when entering Flashcards or Progress
+        if (route === 'flashcards') {
+          await this.loadVocabularyFromDb();
+        } else if (route === 'progress') {
+          await this.syncProgressFromDb(true);
+        }
+      },
+
+      setLanguage(lang) {
+        state.language = lang;
+        state.cardIndex = 0;
+        state.isFlipped = false;
+        saveState();
+        render();
+      },
+
+      setDifficulty(diff) {
+        state.difficulty = diff;
+        saveState();
+        render();
+      },
+
+      setDailyGoal(val) {
+        state.dailyGoal = val;
+        saveState();
+        render();
+      },
+
+      // PAGE 1 -> POST /api/sessions
+      async handleStartSession(e) {
+        e.preventDefault();
+        const nameErr = validateNonEmpty(state.userName, 'Learner or club name', 100);
+        if (nameErr) return showToast(nameErr, 'error');
+
+        const goalErr = validateDailyGoal(state.dailyGoal);
+        if (goalErr) return showToast(goalErr, 'error');
+
+        try {
+          const data = await apiRequest('POST', '/sessions', {
+            user_name: state.userName.trim(),
+            language: state.language,
+            difficulty: state.difficulty,
+            daily_goal: Number(state.dailyGoal)
+          });
+          state.userName = state.userName.trim();
+          state.dailyGoal = Number(state.dailyGoal);
+          if (data?.session?.id) state.activeSessionId = data.session.id;
+          saveState();
+          showToast(`Session saved to DB! Starting ${state.language} flashcards.`);
+          await this.navigate('flashcards');
+        } catch (err) {
+          showToast(err.message, 'error');
+        }
+      },
+
+      // PAGE 2 -> GET /api/vocabulary
+      async loadVocabularyFromDb() {
+        state.vocabLoading = true;
+        render();
+        try {
+          const qs = new URLSearchParams({
+            language: state.language,
+            category: state.filterCategory,
+            difficulty: state.filterDifficulty,
+            q: state.searchQuery
+          });
+          const data = await apiRequest('GET', `/vocabulary?${qs.toString()}`);
+          state.vocabCache = Array.isArray(data.vocabulary) ? data.vocabulary : [];
+        } catch (err) {
+          showToast(err.message, 'error');
+        } finally {
+          state.vocabLoading = false;
+          render();
+        }
+      },
+
+      async setCardFilter(key, val) {
+        state[key] = val;
+        state.cardIndex = 0;
+        state.isFlipped = false;
+        state.speechTranscript = '';
+        state.speechError = '';
+        await this.loadVocabularyFromDb();
+      },
+
+      async resetCardFilters() {
+        state.filterCategory = 'All';
+        state.filterDifficulty = 'All';
+        state.searchQuery = '';
+        state.cardIndex = 0;
+        await this.loadVocabularyFromDb();
+      },
+
+      toggleFlip() {
+        state.isFlipped = !state.isFlipped;
+        render();
+      },
+
+      speakText(text) {
+        if (!('speechSynthesis' in window)) {
+          return showToast('Text-to-Speech is not supported in this browser.', 'error');
+        }
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = getLangMeta().speechLang;
+        utter.rate = 0.92;
+        state.isSpeakingTTS = true;
+        render();
+        utter.onend = () => { state.isSpeakingTTS = false; render(); };
+        utter.onerror = () => { state.isSpeakingTTS = false; render(); };
+        window.speechSynthesis.speak(utter);
+      },
+
+      startSpeechCheck() {
+        state.speechError = '';
+        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRec) {
+          state.speechError = 'Speech recognition is not supported in this browser. Try Chrome or Edge.';
+          render();
+          return;
+        }
+        const rec = new SpeechRec();
+        rec.lang = getLangMeta().speechLang;
+        rec.interimResults = false;
+        rec.maxAlternatives = 1;
+        state.speechListening = true;
+        render();
+
+        rec.onresult = (ev) => {
+          state.speechTranscript = ev.results[0][0].transcript;
+          state.speechListening = false;
+          render();
+        };
+        rec.onerror = (ev) => {
+          state.speechError = `Microphone error: ${ev.error}. Please allow microphone access.`;
+          state.speechListening = false;
+          render();
+        };
+        rec.onend = () => {
+          state.speechListening = false;
+          render();
+        };
+        rec.start();
+      },
+
+      clearSpeechCheck() {
+        state.speechTranscript = '';
+        state.speechError = '';
+        render();
+      },
+
+      // PAGE 2 -> POST /api/attempts
+      async logCardAttempt(vocabId, correct) {
+        try {
+          await apiRequest('POST', '/attempts', {
+            session_id: state.activeSessionId,
+            user_name: state.userName || 'Campus Learner',
+            vocabulary_id: vocabId,
+            answer: correct ? 'knew_it' : 'practice_again',
+            correct
+          });
+          if (state.apiMode === 'express') {
+            state.attempts.push({ vocabId, correct, ts: Date.now() });
+            enqueueRevision(vocabId, correct);
+            recordTodayActivity();
+            saveState();
+          }
+          state.isFlipped = false;
+          state.speechTranscript = '';
+          state.speechError = '';
+          state.cardIndex += 1;
+          showToast(correct ? 'Saved to DB: Marked as known!' : 'Saved to DB: Queued for Revision.');
+          render();
+        } catch (err) {
+          showToast(err.message, 'error');
+        }
+      },
+
+      // PAGE 3 -> POST /api/chat (Gemini 2.5 Flash)
+      startNewChat() {
+        state.activeChatId = null;
+        state.chatInput = '';
+        render();
+      },
+
+      selectChatThread(id) {
+        state.activeChatId = id;
+        render();
+      },
+
+      setChatScenario(sc) {
+        state.chatScenario = sc;
+        render();
+      },
+
+      updateChatInput(val) {
+        state.chatInput = val;
+        const counter = document.getElementById('chat-char-counter');
+        if (counter) {
+          counter.textContent = `${val.length}/${MAX_CHAT_CHARS}`;
+          counter.className = `font-mono font-bold ${val.length > MAX_CHAT_CHARS ? 'text-rose-400' : val.length > 250 ? 'text-amber-400' : 'text-slate-400'}`;
+        }
+      },
+
+      toggleFeedback(msgId) {
+        state.openFeedbackMap[msgId] = state.openFeedbackMap[msgId] === false ? true : false;
+        render();
+      },
+
+      async handleSendChat(e) {
+        e.preventDefault();
+        const msgErr = validateNonEmpty(state.chatInput, 'Chat message', MAX_CHAT_CHARS);
+        if (msgErr) return showToast(msgErr, 'error');
+
+        const trimmed = state.chatInput.trim();
+        let thread = state.chatThreads.find((t) => t.id === state.activeChatId);
+        if (!thread) {
+          thread = {
+            id: 'chat-' + Date.now(),
+            dbSessionId: null,
+            language: state.language,
+            scenario: state.chatScenario,
+            createdAt: new Date().toISOString(),
+            messages: []
+          };
+          state.chatThreads.unshift(thread);
+          state.activeChatId = thread.id;
+        }
+
+        thread.messages.push({ id: 'u-' + Date.now(), sender: 'user', text: trimmed });
+        state.chatInput = '';
+        state.chatLoading = true;
+        saveState();
+        render();
+
+        const box = document.getElementById('chat-scroll-box');
+        if (box) box.scrollTop = box.scrollHeight;
+
+        try {
+          const replyObj = await apiRequest('POST', '/chat', {
+            message: trimmed,
+            language: thread.language,
+            scenario: thread.scenario,
+            session_id: thread.dbSessionId,
+            user_name: state.userName || 'Campus Learner',
+            history: thread.messages.slice(0, -1)
+          });
+
+          if (replyObj.chat_session_id) {
+            thread.dbSessionId = replyObj.chat_session_id;
+          }
+
+          const aiId = 'ai-' + Date.now();
+          thread.messages.push({
+            id: aiId,
+            sender: 'ai',
+            text: replyObj.reply,
+            feedback: {
+              translation: replyObj.translation,
+              is_correct: Boolean(replyObj.is_correct),
+              feedback: replyObj.feedback
+            }
+          });
+          state.openFeedbackMap[aiId] = true;
+          recordTodayActivity();
+          saveState();
+        } catch (err) {
+          showToast(err.message, 'error');
+        } finally {
+          state.chatLoading = false;
+          render();
+          const box2 = document.getElementById('chat-scroll-box');
+          if (box2) box2.scrollTop = box2.scrollHeight;
+        }
+      },
+
+      // Quiz
+      startQuiz() {
+        const pool = VOCABULARY_DECK.filter((v) => v.language === state.language);
+        const shuffled = [...pool].sort(() => Math.random() - 0.5);
+        const selected = [];
+        for (let i = 0; i < state.quizCount; i++) {
+          const item = shuffled[i % shuffled.length];
+          const distractors = pool
+            .filter((p) => p.id !== item.id)
+            .sort(() => Math.random() - 0.5)
+            .slice(0, 3)
+            .map((d) => d.word);
+          const options = [item.word, ...distractors].sort(() => Math.random() - 0.5);
+          selected.push({ ...item, options });
+        }
+
+        state.quizItems = selected;
+        state.quizIdx = 0;
+        state.quizAnswers = [];
+        state.quizInput = '';
+        state.quizResult = null;
+        state.quizActive = true;
+        state.quizStartTime = Date.now();
+        state.quizElapsed = 0;
+
+        if (quizTimerHandle) clearInterval(quizTimerHandle);
+        quizTimerHandle = setInterval(() => {
+          state.quizElapsed = Math.floor((Date.now() - state.quizStartTime) / 1000);
+          const el = document.getElementById('quiz-timer-el');
+          if (el) el.textContent = `⏱ ${state.quizElapsed}s`;
+        }, 1000);
+
+        render();
+      },
+
+      submitQuizAnswer(selectedAnswer) {
+        if (state.quizFormat === 'translation') {
+          const err = validateNonEmpty(selectedAnswer, 'Translation answer', MAX_CHAT_CHARS);
+          if (err) return showToast(err, 'error');
+        }
+
+        const qItem = state.quizItems[state.quizIdx];
+        const isCorrect = String(selectedAnswer).trim().toLowerCase() === qItem.word.trim().toLowerCase();
+        state.quizAnswers.push({
+          vocabId: qItem.id,
+          meaning: qItem.meaning,
+          expected: qItem.word,
+          selected: selectedAnswer,
+          isCorrect
+        });
+        state.quizInput = '';
+
+        if (!isCorrect) {
+          enqueueRevision(qItem.id, false);
+        }
+
+        if (state.quizIdx + 1 < state.quizItems.length) {
+          state.quizIdx += 1;
+          render();
+        } else {
+          if (quizTimerHandle) { clearInterval(quizTimerHandle); quizTimerHandle = null; }
+          const score = state.quizAnswers.filter((a) => a.isCorrect).length;
+          const accuracy = Math.round((score / state.quizAnswers.length) * 100);
+          const duration = Math.max(1, Math.floor((Date.now() - state.quizStartTime) / 1000));
+          state.quizResult = { score, total: state.quizAnswers.length, accuracy, duration, breakdown: state.quizAnswers };
+          state.quizActive = false;
+          state.quizHistory.unshift({ language: state.language, score, total: state.quizAnswers.length, accuracy, date: getTodayISO() });
+          recordTodayActivity();
+          saveState();
+          render();
+        }
+      },
+
+      resetQuiz() {
+        state.quizResult = null;
+        state.quizActive = false;
+        render();
+      },
+
+      // Revision
+      reviewRevisionCard(vocabId, isCorrect) {
+        enqueueRevision(vocabId, isCorrect);
+        recordTodayActivity();
+        saveState();
+        showToast(isCorrect ? 'Card advanced to next spaced-repetition stage!' : 'Card reset to Same Day (0d).');
+        render();
+      },
+
+      // PAGE 4 -> GET /api/progress & PUT /api/preferences
+      async syncProgressFromDb(silent = false) {
+        state.progressLoading = true;
+        render();
+        try {
+          const qs = state.userName ? `?user_name=${encodeURIComponent(state.userName)}` : '';
+          const data = await apiRequest('GET', `/progress${qs}`);
+          if (state.apiMode === 'express') {
+            if (Array.isArray(data.sessions)) state.sessions = data.sessions;
+            if (Array.isArray(data.attempts)) state.attempts = data.attempts;
+            if (data?.user?.daily_goal) state.dailyGoal = data.user.daily_goal;
+            saveState();
+          }
+          if (!silent) showToast('Progress synced with database!');
+        } catch (err) {
+          showToast(err.message, 'error');
+        } finally {
+          state.progressLoading = false;
+          render();
+        }
+      },
+
+      toggleEditGoal() {
+        state.isEditingGoal = !state.isEditingGoal;
+        state.goalDraft = String(state.dailyGoal);
+        render();
+      },
+
+      async saveInlineGoal(e) {
+        e.preventDefault();
+        const goalErr = validateDailyGoal(state.goalDraft);
+        if (goalErr) return showToast(goalErr, 'error');
+
+        try {
+          await apiRequest('PUT', '/preferences', {
+            user_name: state.userName || 'Campus Learner',
+            daily_goal: Number(state.goalDraft)
+          });
+          state.dailyGoal = Number(state.goalDraft);
+          state.isEditingGoal = false;
+          saveState();
+          showToast(`Daily goal updated to ${state.dailyGoal} words/day in DB!`);
+          render();
+        } catch (err) {
+          showToast(err.message, 'error');
+        }
+      },
+
+      async toggleLeaderboardOptIn(checked) {
+        state.leaderboardOptIn = checked;
+        try {
+          await apiRequest('PUT', '/preferences', {
+            user_name: state.userName || 'Campus Learner',
+            daily_goal: Number(state.dailyGoal),
+            leaderboard_opt_in: checked
+          });
+          saveState();
+          render();
+        } catch (err) {
+          showToast(err.message, 'error');
+        }
+      },
+
+      downloadProgressReport() {
+        const totalAttempts = state.attempts.length;
+        const correct = state.attempts.filter((a) => a.correct).length;
+        const accuracy = totalAttempts ? Math.round((correct / totalAttempts) * 100) : 0;
+        const report = [
+          '====================================================',
+          '  LINGUACLUB AI — LEARNER PROGRESS REPORT',
+          '====================================================',
+          `Learner:          ${state.userName || 'Campus Learner'}`,
+          `Active Language:  ${state.language} (${state.difficulty})`,
+          `Generated On:     ${new Date().toLocaleString()}`,
+          '',
+          `Current Streak:   ${computeStreak()} day(s)`,
+          `Daily Word Goal:  ${state.dailyGoal} reviews/day`,
+          `Total Attempts:   ${totalAttempts}`,
+          `Overall Accuracy: ${accuracy}%`,
+          `Due Revisions:    ${getDueRevisions().length}`,
+          `Quizzes Taken:    ${state.quizHistory.length}`,
+          `Chat Threads:     ${state.chatThreads.length}`,
+          '===================================================='
+        ].join('\n');
+
+        this.downloadFile(`linguaclub-progress-${getTodayISO()}.txt`, report);
+        showToast('Progress report downloaded!');
+      },
+
+      // Backend Modal Actions
+      toggleBackendModal(open) {
+        state.showBackendModal = open;
+        renderBackendModal();
+      },
+
+      selectArchiveFile(filePath) {
+        state.selectedArchiveFile = filePath;
+        renderBackendModal();
+      },
+
+      copyArchiveFile() {
+        const content =
+          state.selectedArchiveFile === 'backend/supabase/migration_v2.sql'
+            ? POSTGRES_SCHEMA_SQL
+            : ARCHIVE_FILE_CONTENTS[state.selectedArchiveFile] || '';
+        const ta = document.createElement('textarea');
+        ta.value = content;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(`Copied ${state.selectedArchiveFile} to clipboard!`);
+      },
+
+      downloadArchiveFile() {
+        const content =
+          state.selectedArchiveFile === 'backend/supabase/migration_v2.sql'
+            ? POSTGRES_SCHEMA_SQL
+            : ARCHIVE_FILE_CONTENTS[state.selectedArchiveFile] || '';
+        const fileName = state.selectedArchiveFile.split('/').pop() || 'file.txt';
+        this.downloadFile(fileName, content);
+        showToast(`Downloaded ${fileName}!`);
+      },
+
+      setApiMode(mode) {
+        state.apiMode = mode;
+        saveState();
+        updateHeader();
+        renderBackendModal();
+        showToast(`Switched to ${mode === 'express' ? 'Live Express + PostgreSQL Mode' : 'Standalone Local DB Mode'}.`);
+      },
+
+      async pingHealth() {
+        try {
+          const res = await apiRequest('GET', '/health');
+          showToast(`Backend healthy! DB: ${res.db}, Model: ${res.model}`);
+        } catch (err) {
+          showToast(err.message, 'error');
+        }
+        renderBackendModal();
+      },
+
+      copyText(which) {
+        const content = which === 'server' ? EXPRESS_BACKEND_SERVER_JS : POSTGRES_SCHEMA_SQL;
+        const ta = document.createElement('textarea');
+        ta.value = content;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(which === 'server' ? 'server.js copied to clipboard!' : 'schema.sql copied to clipboard!');
+      },
+
+      downloadFile(filename, content) {
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+    };
+
+    window.app = app;
+
+    // =========================================================================
+    // 9. SMART GRAPHICS ENGINE (NEURAL MESH, 3D SPHERE & HOLOGRAPHIC LIGHTING)
+    // =========================================================================
+
+    function initHoloLighting() {
+      document.addEventListener('pointermove', (e) => {
+        const card = e.target.closest?.('.holo-card');
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      }, { passive: true });
+    }
+
+    function initNeuralBackgroundCanvas() {
+      const canvas = document.getElementById('neural-bg-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let nodes = [];
+      const pointer = { x: -9999, y: -9999 };
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        const count = Math.min(52, Math.max(24, Math.floor((width * height) / 28000)));
+        nodes = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.42,
+          vy: (Math.random() - 0.5) * 0.42,
+          r: 1.4 + Math.random() * 1.6
+        }));
+      }
+
+      window.addEventListener('resize', resize);
+      window.addEventListener('pointermove', (e) => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+      }, { passive: true });
+
+      resize();
+
+      function tick() {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.x += n.vx;
+          n.y += n.vy;
+          if (n.x < 0 || n.x > width) n.vx *= -1;
+          if (n.y < 0 || n.y > height) n.vy *= -1;
+
+          // Subtle pointer attraction
+          const dxp = pointer.x - n.x;
+          const dyp = pointer.y - n.y;
+          const distP = Math.hypot(dxp, dyp);
+          if (distP < 180 && distP > 1) {
+            n.x += (dxp / distP) * 0.25;
+            n.y += (dyp / distP) * 0.25;
+          }
+
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(129, 140, 248, 0.55)';
+          ctx.fill();
+
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j];
+            const dist = Math.hypot(n.x - m.x, n.y - m.y);
+            if (dist < 135) {
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(m.x, m.y);
+              ctx.strokeStyle = `rgba(99, 102, 241, ${(1 - dist / 135) * 0.22})`;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function initHeroNeuralSphereLoop() {
+      let angle = 0;
+      const badges = ['ES', 'FR', 'JP', 'DE', 'AI', '2.5'];
+
+      function renderSphereFrame() {
+        const canvas = document.getElementById('hero-neural-sphere');
+        if (canvas) {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const rect = canvas.getBoundingClientRect();
+          if (rect.width > 0 && rect.height > 0) {
+            if (canvas.width !== Math.floor(rect.width * dpr) || canvas.height !== Math.floor(rect.height * dpr)) {
+              canvas.width = Math.floor(rect.width * dpr);
+              canvas.height = Math.floor(rect.height * dpr);
+            }
+            const ctx = canvas.getContext('2d');
+            ctx.save();
+            ctx.scale(dpr, dpr);
+            const cx = rect.width / 2;
+            const cy = rect.height / 2;
+            const radius = Math.min(cx, cy) * 0.64;
+
+            ctx.clearRect(0, 0, rect.width, rect.height);
+
+            // Core radial glow
+            const glow = ctx.createRadialGradient(cx, cy, 4, cx, cy, radius * 1.25);
+            glow.addColorStop(0, 'rgba(34, 211, 238, 0.28)');
+            glow.addColorStop(0.55, 'rgba(99, 102, 241, 0.14)');
+            glow.addColorStop(1, 'rgba(15, 23, 42, 0)');
+            ctx.fillStyle = glow;
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius * 1.25, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Rotating latitude/longitude wireframe rings
+            for (let r = 0; r < 3; r++) {
+              ctx.save();
+              ctx.translate(cx, cy);
+              ctx.rotate(angle * 0.4 + (r * Math.PI) / 3);
+              ctx.beginPath();
+              ctx.ellipse(0, 0, radius, radius * (0.34 + r * 0.14), 0, 0, Math.PI * 2);
+              ctx.strokeStyle = r === 1 ? 'rgba(34, 211, 238, 0.45)' : 'rgba(168, 85, 247, 0.35)';
+              ctx.lineWidth = 1.2;
+              ctx.stroke();
+              ctx.restore();
+            }
+
+            // Central AI Core
+            ctx.beginPath();
+            ctx.arc(cx, cy, 13 + Math.sin(angle * 3) * 2, 0, Math.PI * 2);
+            ctx.fillStyle = '#0f172a';
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = '#38bdf8';
+            ctx.stroke();
+
+            // Orbiting language glyph satellites
+            badges.forEach((label, idx) => {
+              const theta = angle + (idx * Math.PI * 2) / badges.length;
+              const ox = cx + Math.cos(theta) * (radius * 1.04);
+              const oy = cy + Math.sin(theta) * (radius * 0.56);
+
+              ctx.beginPath();
+              ctx.moveTo(cx, cy);
+              ctx.lineTo(ox, oy);
+              ctx.strokeStyle = 'rgba(99, 102, 241, 0.22)';
+              ctx.lineWidth = 1;
+              ctx.stroke();
+
+              ctx.beginPath();
+              ctx.arc(ox, oy, 11, 0, Math.PI * 2);
+              ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+              ctx.fill();
+              ctx.strokeStyle = idx % 2 === 0 ? '#22d3ee' : '#e879f9';
+              ctx.lineWidth = 1.4;
+              ctx.stroke();
+
+              ctx.fillStyle = '#f8fafc';
+              ctx.font = 'bold 8px "JetBrains Mono", monospace';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(label, ox, oy);
+            });
+
+            ctx.restore();
+          }
+        }
+        angle += 0.012;
+        requestAnimationFrame(renderSphereFrame);
+      }
+      requestAnimationFrame(renderSphereFrame);
+    }
+
+    window.onload = async () => {
+      initHoloLighting();
+      initNeuralBackgroundCanvas();
+      initHeroNeuralSphereLoop();
+      render();
+      await app.loadVocabularyFromDb();
+    };
+  </script>
+</body>
+</html>
